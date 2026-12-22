@@ -1,0 +1,23 @@
+name: Extract REVO site
+on:
+  push:
+    paths:
+      - revo-site.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site zip
+        run: |
+          unzip -o revo-site.zip
+          if [ -d revo-site ]; then cp -a revo-site/. ./; rm -rf revo-site; fi
+          rm -f revo-site.zip .github/workflows/extract-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extrai site REVO v15 preservando app e assets" || echo nothing-to-commit
+          git push
