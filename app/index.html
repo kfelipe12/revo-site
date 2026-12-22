@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0d0a1c">
-<meta name="description" content="REVO 16.0 no iPhone e no Android: vídeos reais, pessoas reais online, comentários, republicações, chat e LIVE. Grátis.">
+<meta name="description" content="REVO 17.0 no iPhone e no Android: vídeos reais, pessoas reais online, comentários, republicações, chat e LIVE. Grátis.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>REVO 16.0 — sua rede, seu ritmo</title>
+<title>REVO 17.0 — sua rede, seu ritmo</title>
 <style>
 :root{--bg:#0d0a1c;--card:#1a1433;--card2:#241b47;--txt:#fff;--mut:#b9b0d9;--vio:#7c5cff;--pink:#ff4d6d;--coral:#ff7a59;--green:#2ee6a8;--line:#ffffff22;--grad:linear-gradient(92deg,var(--vio),#b04dff 48%,var(--pink) 82%,var(--coral))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -98,11 +98,63 @@ progress{width:100%;height:10px;accent-color:var(--pink);margin:0 0 12px}
 @media(min-width:700px){.video{min-height:560px}}
 .livechat{max-height:42dvh;overflow:auto;padding:4px 2px;display:flex;flex-direction:column}
 .giftrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.giftrow button{flex:1;min-width:68px}
+.sheet .box{position:relative}
+/* chat premium v17 */
+.msgrow{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 9px}
+.msgrow.me{align-items:flex-end}
+.msgrow .msg{margin:0;cursor:pointer;position:relative}
+.msgmeta{font-size:11px;opacity:.75;text-align:right;margin-top:4px}
+.ticks{font-weight:900;letter-spacing:-2px;margin-left:5px}
+.ticks.read{color:#53f5c8}
+.quote{border-left:3px solid #ffffff88;background:#00000033;border-radius:10px;padding:6px 9px;margin:0 0 7px;font-size:13px;opacity:.95}
+.quote b{display:block;font-size:12px}
+.msgvideo{width:min(300px,72vw);max-height:380px;border-radius:16px;background:#000;display:block;margin:0 0 6px}
+.audiobubble{display:flex;align-items:center;gap:8px;min-width:min(280px,68vw)}
+.audiobubble audio{flex:1;min-width:0;height:40px}
+.audiobubble .dur{font-size:12px;font-weight:800;opacity:.85}
+.reacts{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.react{background:#00000044;border:1px solid #ffffff33;border-radius:999px;padding:2px 8px;font-size:13px}
+.react.mine{border-color:#53f5c8;background:#0b3d33}
+.typing{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:13px;padding:2px 4px 8px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block;animation:tblink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tblink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.replybar,.recbar{display:flex;align-items:center;gap:10px;background:#ffffff14;border:1px solid var(--line);border-radius:16px;padding:9px 12px;margin:0 0 8px}
+.replybar .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replybar button,.recbar button{background:#ffffff1c;color:#fff;border-radius:999px;padding:6px 12px;font-weight:800}
+.recdot{width:12px;height:12px;border-radius:50%;background:#ff3b57;animation:tblink .8s infinite;flex:none}
+.micbtn{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff18;border:1px solid var(--line);color:#fff;font-size:19px;display:grid;place-items:center}
+.micbtn.recording{background:linear-gradient(145deg,#ff3b57,var(--coral));box-shadow:0 0 0 6px #ff3b5733}
+.reactpicker{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:4px;background:#241b47f2;border:1px solid #ffffff38;border-radius:999px;padding:8px 10px;box-shadow:0 18px 44px #000c;backdrop-filter:blur(14px);max-width:calc(100% - 20px)}
+.reactpicker button{background:transparent;font-size:25px;padding:4px;border-radius:50%;transition:transform .12s}
+.reactpicker button:active{transform:scale(1.3)}
+.reactpicker .rp-reply{font-size:14px;font-weight:900;color:#fff;background:#ffffff1c;border-radius:999px;padding:9px 13px;white-space:nowrap}
+/* LIVE premium v17 */
+.livepill{background:#ff3b57;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:900;vertical-align:3px;white-space:nowrap}
+.pinned{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(120deg,#7c5cff44,#ff4d6d33);border:1px solid #ffffff38;border-radius:16px;padding:11px 13px;margin:10px 0}
+.pinned .grow{flex:1;min-width:0}
+.pinned button{background:#ffffff1c;color:#fff;border-radius:999px;padding:5px 11px;font-weight:800;flex:none}
+.slownotice{background:#ffb86b22;border:1px solid #ffb86b55;color:#ffd9a8;border-radius:14px;padding:9px 12px;margin:8px 0;font-size:13px;font-weight:700}
+.giftboard{background:#ffffff0d;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.giftboard h3{margin:0 0 8px;font-size:15px}
+.giftboard .grow2{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff12}
+.giftboard .grow2:last-child{border-bottom:0}
+.heartbtn{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--pink),var(--coral));color:#fff;font-size:27px;box-shadow:0 10px 26px #ff4d6d66;transition:transform .12s}
+.heartbtn:active{transform:scale(1.18)}
+.liverow{display:flex;align-items:center;gap:13px;margin:4px 0 2px}
+.floatheart{position:fixed;right:34px;bottom:190px;z-index:55;font-size:30px;pointer-events:none;animation:floatup 1.6s ease-out forwards}
+@keyframes floatup{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:1}100%{opacity:0;transform:translateY(-190px) translateX(-26px) scale(1.25) rotate(-10deg)}}
+.hostpanel{background:#ffffff0d;border:1px solid #ffb86b55;border-radius:18px;padding:13px 14px;margin:10px 0}
+.hostpanel h3{margin:0 0 10px;font-size:15px}
+.hostpanel .slowrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.hostpanel .slowrow button{flex:1;background:#ffffff14;border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 6px;font-weight:800}
+.hostpanel .slowrow button.act{background:var(--grad)}
+.pinbtn{background:#ffffff1c;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;margin-left:7px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>versão 16.0 · sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
+  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>versão 17.0 · sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
   <section id="installCard" class="card hidden">
     <div class="install"><img src="icons/icon-192.png" alt=""><div><h2 style="margin:0">Instala o REVO grátis</h2><div class="mut small" id="installText">Na tela inicial, igual app de loja.</div></div></div>
     <div style="height:12px"></div><button class="btn" id="installBtn">📲 Instalar no celular</button>
@@ -183,7 +235,7 @@ function watchVideos(){if(observer)observer.disconnect();
   if(e.intersectionRatio>=0.55)vid.play().catch(()=>{});else vid.pause();}),{threshold:[0,0.55,1]});}
 function emptyFeed(following){return `<div class="card empty"><div class="big">🎬</div>
 <h2>${following?'Nada de quem tu segue ainda':'Nenhum vídeo real ainda'}</h2>
-<p class="mut">${following?'Segue mais gente real na aba Pessoas ou posta o teu.':'O REVO 16.0 não tem vídeo de mentira: o feed enche com vídeo de verdade, enviado por gente de verdade. Seja o primeiro!'}</p>
+<p class="mut">${following?'Segue mais gente real na aba Pessoas ou posta o teu.':'O REVO 17.0 não tem vídeo de mentira: o feed enche com vídeo de verdade, enviado por gente de verdade. Seja o primeiro!'}</p>
 <button class="btn" onclick="go('create')">＋ Postar meu vídeo</button></div>`;}
 async function loadFeed(el,following=false){watchVideos();
  el.innerHTML='<div class="card"><h2>Carregando vídeos reais…</h2><p class="mut">Servidor grátis pode demorar pra acordar.</p></div>';
@@ -320,76 +372,289 @@ async function renderInbox(){const el=$('#view');
  const people=async()=>{setTab('tP');$('#inboxList').innerHTML='<h2>Pessoas reais 👥</h2><div id="allPeople"></div>';
   loadPeople($('#allPeople'));};
  $('#tN').onclick=notif;$('#tM').onclick=msgs;$('#tP').onclick=people;notif();}
+const REACTS=['❤️','😂','😮','👏','🔥','😮'];
+const fmtDur=s=>{s=Math.max(0,Math.round(Number(s||0)));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const msgTime=t=>{if(!t)return'';const d=new Date(typeof t==='number'&&t<1e12?t*1000:t);
+ return isNaN(d)?'':d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});};
+function reactionsHtml(m){const r=m.reactions;if(!r)return'';let entries=[];
+ if(Array.isArray(r)){const map={};r.forEach(x=>{const e=typeof x==='string'?x:(x.emoji||x.reaction);if(!e)return;
+  map[e]=map[e]||{e,n:0,mine:false};map[e].n++;
+  if(me&&clean(x.username||x.from||'')===clean(me.username))map[e].mine=true;});entries=Object.values(map);}
+ else entries=Object.entries(r).map(([e,v])=>({e,n:typeof v==='number'?v:(Array.isArray(v)?v.length:((v&&v.count)||1)),
+  mine:Array.isArray(v)&&!!me&&v.some(u=>clean(typeof u==='string'?u:((u&&u.username)||''))===clean(me.username))}));
+ if(!entries.length)return'';
+ return '<div class="reacts">'+entries.map(x=>`<span class="react ${x.mine?'mine':''}">${esc(x.e)}${x.n>1?' '+x.n:''}</span>`).join('')+'</div>';}
 async function openChat(user){if(!user)return toast('Escolhe uma pessoa real');
  const box=sheet(`<div class="chathead"><div class="av" id="chatAv">${initial(user)}</div>
  <div class="grow" style="flex:1;min-width:0"><b id="chatName">@${esc(user)}</b>
  <div class="mut small" id="chatStatus">carregando presença…</div></div>
  ${followBtn(user,false)}</div>
  <div id="chatList" class="chatlist mut">Carregando…</div>
- <div class="composer"><div class="bar"><input id="chatText" enterkeyhint="send" autocomplete="off" placeholder="Enviar mensagem…">
- <button class="sendbtn" id="chatSend" aria-label="Enviar">➤</button></div></div>
- <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
+ <div class="composer"><div id="typingInd" class="typing hidden"><span><i></i> <i></i> <i></i></span><span>digitando…</span></div>
+ <div id="replyBar" class="replybar hidden"><div class="grow"><b>↩ Respondendo</b>
+ <div class="small mut" id="replyTxt"></div></div><button id="replyCancel" aria-label="Cancelar resposta">✕</button></div>
+ <div id="recBar" class="recbar hidden"><span class="recdot"></span><b id="recTime">0:00</b>
+ <span class="mut small" style="flex:1">gravando áudio… toca no ⏹ pra enviar</span><button id="recCancel">Cancelar</button></div>
+ <div class="bar"><input id="chatText" enterkeyhint="send" autocomplete="off" placeholder="Enviar mensagem…">
+ <button class="micbtn" id="micBtn" aria-label="Gravar áudio">🎙️</button>
+ <button class="sendbtn" id="chatSend" aria-label="Enviar">➤</button></div>
+ <input id="audioFile" type="file" accept="audio/*" class="hidden"></div>
+ <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>
+ <p class="mut small" style="text-align:center">Toca ou segura numa mensagem pra reagir ❤️ ou responder ↩</p>`);
  bindFollow(box);
+ let msgs=[],replyTo=null,lastSig='',firstLoad=true,lastTypingSent=0,baseStatus='';
+ const listEl=$('#chatList',box),input=$('#chatText',box);
  api('/api/people').then(j=>{const p=(j.people||[]).find(x=>clean(x.username)===user);if(!p)return;
   $('#chatName',box).innerHTML=esc(p.name)+badge(p);
-  $('#chatStatus',box).innerHTML='@'+esc(user)+' · '+(p.online?'<span class="onlinetxt">online agora</span>':esc(ago(p.lastSeen)));
+  baseStatus='@'+esc(user)+' · '+(p.online?'<span class="onlinetxt">online agora</span>':esc(ago(p.lastSeen)));
+  if($('#typingInd',box).classList.contains('hidden'))$('#chatStatus',box).innerHTML=baseStatus;
   const fb=box.querySelector('[data-follow]');if(fb){fb.textContent=p.followingByMe?'Seguindo':'Seguir';fb.classList.toggle('ing',!!p.followingByMe);}
  }).catch(()=>{});
- const load=async()=>{try{const j=await api('/api/messages/'+encodeURIComponent(user));
-  $('#chatList',box).innerHTML=(j.messages||[]).length?j.messages.map(m=>
-   `<div class="msg ${clean(m.from)===(me&&clean(me.username))?'me':''}">${esc(m.text)}${m.video?'<br><b>🎬 '+esc(m.video.caption||'vídeo')+'</b>':''}</div>`).join('')
-  :'<p class="mut">Começa a conversa aí 💬</p>';
-  api(`/api/messages/${encodeURIComponent(user)}/read`,{method:'POST',body:{}}).catch(()=>{});
- }catch(e){$('#chatList',box).textContent=e.message;}};
- bindEnter($('#chatText',box),()=>$('#chatSend',box).click());setTimeout(()=>$('#chatText',box).focus(),80);
- $('#chatSend',box).onclick=async()=>{const text=$('#chatText',box).value.trim();if(!text)return;
-  try{await api('/api/messages/'+encodeURIComponent(user),{method:'POST',body:{text}});
-  $('#chatText',box).value='';load();}catch(e){toast(e.message);}};load();}
+ const quoteHtml=(m,byId)=>{let q=m.replyTo;
+  if(q&&typeof q!=='object')q=byId[String(q)]||null;
+  const txt=(q&&(q.text||q.caption))||m.replyToText||'';
+  if(!q&&!txt)return'';
+  const who=(q&&(q.from||q.username))||'';
+  const label=txt||((q&&q.kind)==='audio'?'🎙️ áudio':(q&&q.kind)==='video'?'🎬 vídeo':'mensagem');
+  return `<div class="quote"><b>${esc(who||'resposta')}</b>${esc(label)}</div>`;};
+ const msgHtml=(m,byId)=>{const mine=!!me&&clean(m.from||m.username||'')===clean(me.username);
+  const kind=m.kind||(m.video?'video':'text');
+  const url=mediaSrc(m.mediaUrl||m.url||(m.video&&m.video.mediaUrl)||'');
+  let body=quoteHtml(m,byId);
+  if(url&&(kind==='video'||/\.(mp4|mov|m4v)(\?|$)/i.test(url)))
+   body+=`<video class="msgvideo" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
+  else if(url&&(kind==='audio'||/\.(mp3|m4a|ogg|opus|wav|webm)(\?|$)/i.test(url)))
+   body+=`<div class="audiobubble"><span>🎙️</span><audio controls preload="metadata" src="${esc(url)}"></audio>${m.duration?`<span class="dur">${fmtDur(m.duration)}</span>`:''}</div>`;
+  const text=m.text||(m.video&&m.video.caption)||'';
+  if(text)body+=`<div>${esc(text)}</div>`;
+  if(!body)body='<div class="mut">mensagem</div>';
+  const ticks=mine?`<span class="ticks ${m.readAt?'read':''}" title="${m.readAt?'lida':'enviada'}">${m.readAt?'✓✓':'✓'}</span>`:'';
+  const time=msgTime(m.createdAt||m.at||m.time);
+  return `<div class="msgrow ${mine?'me':''}" data-mid="${esc(m.id||'')}"><div class="msg ${mine?'me':''}">${body}${(time||ticks)?`<div class="msgmeta">${time}${ticks}</div>`:''}${reactionsHtml(m)}</div></div>`;};
+ const closePicker=()=>{const pk=$('.reactpicker',box);if(pk)pk.remove();};
+ const openPicker=m=>{closePicker();if(!m||!m.id)return;
+  const pk=document.createElement('div');pk.className='reactpicker';
+  pk.innerHTML=REACTS.map(e=>`<button data-emoji="${e}" aria-label="Reagir ${e}">${e}</button>`).join('')
+   +'<button class="rp-reply" data-reply="1">↩ Responder</button>';
+  box.append(pk);
+  pk.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=async()=>{closePicker();
+   try{await api('/api/messages/'+encodeURIComponent(m.id)+'/react',{method:'POST',body:{emoji:b.dataset.emoji,reaction:b.dataset.emoji}});
+   load(true);}catch(e){toast(e.message);}});
+  pk.querySelector('[data-reply]').onclick=()=>{closePicker();replyTo=m;
+   $('#replyTxt',box).textContent=(m.text||(m.kind==='audio'?'🎙️ áudio':m.kind==='video'?'🎬 vídeo':'mensagem'));
+   $('#replyBar',box).classList.remove('hidden');input.focus();};};
+ const bindMsgs=()=>{listEl.querySelectorAll('.msgrow').forEach(row=>{
+  const m=msgs.find(x=>String(x.id||'')===row.dataset.mid);if(!m)return;
+  let timer=null,longPressed=false;
+  row.addEventListener('pointerdown',e=>{if(e.target.closest('video,audio,button,a'))return;
+   longPressed=false;timer=setTimeout(()=>{longPressed=true;openPicker(m);},450);});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>row.addEventListener(ev,()=>clearTimeout(timer)));
+  row.addEventListener('contextmenu',e=>{e.preventDefault();openPicker(m);});
+  row.addEventListener('click',e=>{if(longPressed||e.target.closest('video,audio,button,a'))return;openPicker(m);});});};
+ const clearReply=()=>{replyTo=null;$('#replyBar',box).classList.add('hidden');};
+ $('#replyCancel',box).onclick=clearReply;
+ const load=async(force=false)=>{try{const j=await api('/api/messages/'+encodeURIComponent(user));
+   const list=j.messages||[];
+   const typing=!!(j.typing||j.peerTyping||(j.conversation&&j.conversation.typing)
+    ||(Array.isArray(j.typingUsers)&&j.typingUsers.some(u=>clean(typeof u==='string'?u:(u.username||''))===user)));
+   $('#typingInd',box).classList.toggle('hidden',!typing);
+   $('#chatStatus',box).innerHTML=typing?'<span class="onlinetxt">digitando…</span>':(baseStatus||$('#chatStatus',box).innerHTML);
+   const sig=JSON.stringify(list);
+   if(!force&&sig===lastSig)return;lastSig=sig;msgs=list;
+   const nearBottom=firstLoad||(box.scrollHeight-box.scrollTop-box.clientHeight<180);
+   const byId={};list.forEach(m=>{if(m.id)byId[String(m.id)]=m;});
+   listEl.innerHTML=list.length?list.map(m=>msgHtml(m,byId)).join(''):'<p class="mut">Começa a conversa aí 💬</p>';
+   bindMsgs();
+   if(nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
+   firstLoad=false;
+   if(list.some(m=>clean(m.from||m.username||'')===user&&!m.readAt))
+    api(`/api/messages/${encodeURIComponent(user)}/read`,{method:'POST',body:{}}).catch(()=>{});
+  }catch(e){if(firstLoad)listEl.textContent=e.message;}};
+ const sendTyping=on=>{api('/api/typing',{method:'POST',body:{to:user,username:user,typing:on}}).catch(()=>{});};
+ input.addEventListener('input',()=>{const now=Date.now();
+  if(input.value.trim()&&now-lastTypingSent>2000){lastTypingSent=now;sendTyping(true);}});
+ const send=async()=>{const text=input.value.trim();if(!text)return;
+  try{await api('/api/messages/'+encodeURIComponent(user),{method:'POST',
+   body:{text,...(replyTo?{replyTo:replyTo.id,replyToId:replyTo.id}:{})}});
+  input.value='';clearReply();sendTyping(false);load(true);}catch(e){toast(e.message);}};
+ bindEnter(input,send);$('#chatSend',box).onclick=send;
+ setTimeout(()=>input.focus(),80);
+ /* áudio: grava com MediaRecorder; sem suporte, escolhe arquivo */
+ let recorder=null,chunks=[],recStream=null,recStart=0,recTimer=null,recCancelled=false;
+ const micBtn=$('#micBtn',box),audioFile=$('#audioFile',box);
+ const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+ const uploadAudio=async(blob,duration)=>{toast('Enviando áudio 🎙️…');
+  const up=await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();
+   xhr.open('POST',API+'/api/uploads/audio');
+   xhr.setRequestHeader('Authorization','Bearer '+token);
+   xhr.setRequestHeader('Content-Type',blob.type||'audio/webm');
+   xhr.onload=()=>{let j={};try{j=JSON.parse(xhr.responseText);}catch(_){}
+    xhr.status>=200&&xhr.status<300?resolve(j):reject(new Error(j.error||('erro '+xhr.status)));};
+   xhr.onerror=()=>reject(new Error('falha de rede no upload do áudio'));xhr.send(blob);});
+  const mediaUrl=up.mediaUrl||up.url;if(!mediaUrl)throw new Error('servidor não devolveu o áudio');
+  await api('/api/messages/'+encodeURIComponent(user),{method:'POST',
+   body:{text:'',kind:'voice',mediaUrl,duration:Math.round(duration||0),
+    ...(replyTo?{replyTo:replyTo.id,replyToId:replyTo.id}:{})}});
+  clearReply();toast('Áudio enviado 🎙️');load(true);};
+ const stopRecUI=()=>{clearInterval(recTimer);micBtn.textContent='🎙️';micBtn.classList.remove('recording');
+  $('#recBar',box).classList.add('hidden');};
+ micBtn.onclick=async()=>{
+  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+  if(!canRecord){audioFile.click();return;}
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm']
+    .find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}});
+   recorder=new MediaRecorder(recStream,mime?{mimeType:mime}:undefined);
+   chunks=[];recCancelled=false;
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+   recorder.onstop=async()=>{const dur=(Date.now()-recStart)/1000;stopRecUI();
+    if(recStream)recStream.getTracks().forEach(tr=>tr.stop());recStream=null;
+    if(recCancelled||!chunks.length)return;
+    const blob=new Blob(chunks,{type:(recorder&&recorder.mimeType)||'audio/webm'});
+    try{await uploadAudio(blob,dur);}catch(e){toast(e.message);}};
+   recorder.start();recStart=Date.now();
+   micBtn.textContent='⏹';micBtn.classList.add('recording');
+   $('#recBar',box).classList.remove('hidden');$('#recTime',box).textContent='0:00';
+   recTimer=setInterval(()=>{const s=(Date.now()-recStart)/1000;
+    $('#recTime',box).textContent=fmtDur(s);
+    if(s>=60&&recorder&&recorder.state==='recording')recorder.stop();},250);
+  }catch(e){toast('Sem acesso ao microfone — escolhe um arquivo de áudio');
+   stopRecUI();audioFile.click();}};
+ $('#recCancel',box).onclick=()=>{recCancelled=true;
+  if(recorder&&recorder.state==='recording')recorder.stop();else stopRecUI();};
+ audioFile.onchange=async()=>{const f=audioFile.files[0];audioFile.value='';if(!f)return;
+  let dur=0;try{dur=await new Promise(res=>{const a=new Audio();
+   a.onloadedmetadata=()=>res(isFinite(a.duration)?a.duration:0);a.onerror=()=>res(0);
+   a.src=URL.createObjectURL(f);});}catch(e){}
+  try{await uploadAudio(f,dur);}catch(e){toast(e.message);}};
+ const poll=setInterval(()=>{if(!document.body.contains(box)){clearInterval(poll);closePicker();
+   clearInterval(recTimer);
+   if(recorder&&recorder.state==='recording'){recCancelled=true;try{recorder.stop();}catch(e){}}
+   if(recStream)recStream.getTracks().forEach(tr=>tr.stop());return;}
+  if(!document.hidden)load();},2500);
+ load();}
 async function openLives(){const box=sheet(`<h2>🔴 LIVE no REVO</h2><div id="liveList" class="mut">Carregando…</div>
 <div style="height:12px"></div><button class="btn" id="liveStart">Iniciar minha LIVE</button>
 <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
  const load=async()=>{try{const j=await api('/api/live');const lives=j.lives||[];
   $('#liveList',box).innerHTML=lives.length?lives.map(l=>`<div class="item" data-live="${esc(l.id)}" style="cursor:pointer">
   <div class="av">${initial(l.username)}</div><div class="grow"><b>${esc(l.username)}${badge(l)}</b>
-  <small>${esc(l.title)} · ❤️ ${fmt(l.hearts)}</small></div><span>Entrar ›</span></div>`).join('')
+  <small>${esc(l.title)} · 👁 ${fmt(l.viewers||0)} assistindo · pico ${fmt(l.peakViewers||l.viewers||0)} · ❤️ ${fmt(l.hearts)}</small></div><span>Entrar ›</span></div>`).join('')
   :'<p class="mut">Nenhuma LIVE agora. Inicia a tua!</p>';
   box.querySelectorAll('[data-live]').forEach(d=>d.onclick=()=>openLiveRoom(d.dataset.live));
  }catch(e){$('#liveList',box).textContent=e.message;}};
  $('#liveStart',box).onclick=async()=>{if(needLogin())return;
   try{const j=await api('/api/live/start',{method:'POST',body:{title:'Live de '+(me&&me.name||'REVO')}});
   openLiveRoom(j.live.id,true);}catch(e){toast(e.message);}};load();}
-async function openLiveRoom(id,mine=false){const box=sheet(`<h2>🔴 LIVE</h2><div id="liveMeta" class="mut">Entrando…</div>
-<div id="liveChat" class="livechat"></div><div class="giftrow">
+async function openLiveRoom(id,mine=false){const box=sheet(`<h2>🔴 LIVE <span class="livepill" id="liveViewers">👁 …</span></h2>
+<div id="liveMeta" class="mut">Entrando…</div>
+<div id="pinnedBar" class="pinned hidden"></div>
+<div id="slowNotice" class="slownotice hidden"></div>
+<div id="liveChat" class="livechat"></div>
+<div id="giftBoard" class="giftboard hidden"></div>
+<div class="giftrow">
 <button class="btn alt smallb" data-gift="🌹 Rosa" data-value="1">🌹 1</button><button class="btn alt smallb" data-gift="❤️ Coração" data-value="5">❤️ 5</button>
 <button class="btn alt smallb" data-gift="🎸 Violão" data-value="20">🎸 20</button><button class="btn alt smallb" data-gift="🚀 Foguete" data-value="100">🚀 100</button></div>
+<div class="liverow"><button class="heartbtn" id="heartBtn" aria-label="Mandar coração">❤️</button>
+<span class="mut small" id="heartCount">toca pra mandar coração</span></div>
 <div class="composer"><div class="bar"><input id="liveText" enterkeyhint="send" autocomplete="off" placeholder="Comentar na LIVE…">
 <button class="sendbtn" id="liveSend" aria-label="Enviar">➤</button></div></div>
-<div style="height:8px"></div>${mine?'<button class="btn" id="liveEnd">Encerrar minha LIVE</button><div style="height:8px"></div>':''}
-<button class="btn alt" onclick="closeSheet()">Sair</button>`);
- const render=j=>{const l=j.live||j;$('#liveMeta',box).innerHTML=`<b>${esc(l.username)}</b>${badge(l)} · ${esc(l.title||'')} · ❤️ ${fmt(l.hearts)}`;
-  const chat=l.chat||[];$('#liveChat',box).innerHTML=chat.length?chat.map(m=>
-   `<div class="msg ${clean(m.username)===(me&&clean(me.username))?'me':''}"><b>${esc(m.username)}</b><br>${esc(m.text)}</div>`).join('')
+<div id="hostPanel" class="hostpanel hidden"><h3>👑 Controles do anfitrião</h3>
+<label>Título da LIVE</label>
+<div class="row"><input id="hostTitle" placeholder="Novo título…" style="margin:0">
+<button class="btn smallb" id="hostTitleBtn" style="flex:none">Salvar</button></div>
+<label style="margin-top:12px">Modo lento (segundos entre mensagens)</label>
+<div class="slowrow">${[0,5,10,30].map(s=>`<button data-slow="${s}">${s===0?'Desligado':s+'s'}</button>`).join('')}</div>
+<p class="mut small" style="margin:0">Pra fixar uma mensagem, toca no 📌 ao lado dela no chat.</p></div>
+<div style="height:8px"></div><button class="btn hidden" id="liveEnd">Encerrar minha LIVE</button>
+<div style="height:8px"></div><button class="btn alt" id="liveLeave">Sair da LIVE</button>`);
+ let isHost=!!mine,slowSec=0,cooldownUntil=0,ended=false,left=false,lastChatSig='',liveTitle='';
+ const leave=()=>{if(ended||left)return;left=true;
+  api('/api/live/'+encodeURIComponent(id)+'/leave',{method:'POST',body:{}}).catch(()=>{});};
+ const control=async(body)=>{const j=await api('/api/live/'+encodeURIComponent(id)+'/control',{method:'POST',body});
+  if(j&&(j.live||j.chat||j.viewers!==undefined))render(j);else load();};
+ const render=j=>{const l=(j&&j.live)||j;if(!l||typeof l!=='object')return;
+  if(me&&clean(l.username||'')===clean(me.username))isHost=true;
+  liveTitle=l.title||liveTitle;slowSec=Number(l.slowModeSec||0);
+  $('#liveMeta',box).innerHTML=`<b>${esc(l.username||'')}</b>${badge(l)} · ${esc(l.title||'')}`;
+  $('#liveViewers',box).textContent='👁 '+fmt(l.viewers||0)+' · pico '+fmt(l.peakViewers||l.viewers||0);
+  $('#heartCount',box).textContent='❤️ '+fmt(l.hearts||0)+' corações · 🎁 '+fmt(l.giftsTotal||0)+' em presentes';
+  const pin=l.pinnedMessage;
+  const pinText=typeof pin==='string'?pin:(pin&&(pin.text||pin.message))||'';
+  const pinWho=(pin&&typeof pin==='object'&&(pin.username||pin.from))||'';
+  const pb=$('#pinnedBar',box);
+  if(pinText){pb.classList.remove('hidden');
+   pb.innerHTML=`<span>📌</span><div class="grow">${pinWho?`<b>${esc(pinWho)}</b><br>`:''}${esc(pinText)}</div>`
+    +(isHost?'<button id="unpinBtn">Desafixar</button>':'');
+   const ub=$('#unpinBtn',box);
+   if(ub)ub.onclick=async()=>{try{await control({action:'unpin'});toast('Mensagem desafixada');}catch(e){toast(e.message);}};
+  }else pb.classList.add('hidden');
+  const sn=$('#slowNotice',box),wait=Math.ceil((cooldownUntil-Date.now())/1000);
+  if(slowSec>0){sn.classList.remove('hidden');
+   sn.textContent='🐢 Modo lento: 1 mensagem a cada '+slowSec+'s'+(wait>0&&!isHost?' · espera '+wait+'s pra mandar outra':'');
+  }else sn.classList.add('hidden');
+  const board=l.giftLeaderboard||[];
+  const gb=$('#giftBoard',box);
+  if(board.length){gb.classList.remove('hidden');
+   gb.innerHTML='<h3>🏆 Quem mais presenteou</h3>'+board.slice(0,5).map((g,i)=>
+    `<div class="grow2"><span>${['🥇','🥈','🥉','4º','5º'][i]} ${esc(g.username||g.name||'')}</span><b>🎁 ${fmt(g.total??g.value??g.amount??g.gifts??0)}</b></div>`).join('');
+  }else gb.classList.add('hidden');
+  $('#hostPanel',box).classList.toggle('hidden',!isHost);
+  $('#liveEnd',box).classList.toggle('hidden',!isHost);
+  box.querySelectorAll('[data-slow]').forEach(b=>b.classList.toggle('act',Number(b.dataset.slow)===slowSec));
+  const ht=$('#hostTitle',box);
+  if(ht&&document.activeElement!==ht&&!ht.value)ht.placeholder=liveTitle||'Novo título…';
+  const chat=l.chat||[],sig=JSON.stringify(chat)+'|'+isHost;
+  if(sig===lastChatSig)return;lastChatSig=sig;
+  const c=$('#liveChat',box),near=c.scrollHeight-c.scrollTop-c.clientHeight<120;
+  c.innerHTML=chat.length?chat.map(m=>
+   `<div class="msg ${clean(m.username||m.from||'')===(me&&clean(me.username))?'me':''}"><b>${esc(m.username||m.from||'')}</b>${isHost&&m.id?`<button class="pinbtn" data-pin="${esc(m.id)}" data-text="${esc(m.text||'')}">📌 fixar</button>`:''}<br>${esc(m.text||'')}</div>`).join('')
   :'<p class="mut">Chat vazio. Manda o primeiro salve!</p>';
-  const c=$('#liveChat',box);c.scrollTop=c.scrollHeight;};
- const load=async()=>{try{render(await api('/api/live/'+encodeURIComponent(id)));}catch(e){$('#liveMeta',box).textContent=e.message;}};
+  c.querySelectorAll('[data-pin]').forEach(b=>b.onclick=async()=>{
+   try{await control({action:'pin',messageId:b.dataset.pin,text:b.dataset.text});toast('Mensagem fixada 📌');}
+   catch(e){toast(e.message);}});
+  if(near)c.scrollTop=c.scrollHeight;};
+ const load=async()=>{try{render(await api('/api/live/'+encodeURIComponent(id)));}
+  catch(e){$('#liveMeta',box).textContent=e.message;}};
+ const heartbeat=async()=>{try{const j=await api('/api/live/'+encodeURIComponent(id)+'/heartbeat',{method:'POST',body:{}});
+   if(j&&(j.live||j.viewers!==undefined||j.chat))render(j);}catch(e){}};
  const send=async()=>{if(needLogin())return;const input=$('#liveText',box),text=input.value.trim();if(!text)return;
-  try{await api('/api/live/'+encodeURIComponent(id)+'/chat',{method:'POST',body:{text}});input.value='';load();input.focus();}
+  const wait=Math.ceil((cooldownUntil-Date.now())/1000);
+  if(wait>0&&!isHost)return toast('🐢 Modo lento: espera '+wait+'s');
+  try{await api('/api/live/'+encodeURIComponent(id)+'/chat',{method:'POST',body:{text}});
+  input.value='';if(slowSec>0)cooldownUntil=Date.now()+slowSec*1000;load();input.focus();}
   catch(e){toast(e.message);}};
- $('#liveSend',box).onclick=send;bindEnter($('#liveText',box),send);setTimeout(()=>$('#liveText',box).focus(),80);
+ $('#liveSend',box).onclick=send;bindEnter($('#liveText',box),send);
+ setTimeout(()=>$('#liveText',box).focus(),80);
+ $('#heartBtn',box).onclick=async()=>{if(needLogin())return;
+  const h=document.createElement('div');h.className='floatheart';h.textContent='❤️';
+  h.style.right=(24+Math.random()*70)+'px';document.body.append(h);setTimeout(()=>h.remove(),1700);
+  try{const j=await api('/api/live/'+encodeURIComponent(id)+'/react',{method:'POST',body:{emoji:'❤️',reaction:'❤️'}});
+   if(j&&(j.live||j.hearts!==undefined))render(j);else load();}catch(e){toast(e.message);}};
  box.querySelectorAll('[data-gift]').forEach(b=>b.onclick=async()=>{if(needLogin())return;
   try{await api('/api/live/'+encodeURIComponent(id)+'/gift',{method:'POST',body:{value:Number(b.dataset.value),gift:b.dataset.gift}});
   toast('Presente enviado '+b.dataset.gift);load();}catch(e){toast(e.message);}});
- if(mine){const hb=setInterval(()=>{if(!document.body.contains(box)){clearInterval(hb);return;}
-   api('/api/live/'+encodeURIComponent(id)+'/heartbeat',{method:'POST',body:{}}).catch(()=>{});},30000);
-  $('#liveEnd',box).onclick=async()=>{try{await api('/api/live/'+encodeURIComponent(id)+'/end',{method:'POST',body:{}});
-   clearInterval(hb);toast('LIVE encerrada');openLives();}catch(e){toast(e.message);}};}
- const poll=setInterval(()=>{if(!document.body.contains(box)){clearInterval(poll);return;}load();},5000);load();}
+ box.querySelectorAll('[data-slow]').forEach(b=>b.onclick=async()=>{
+  const s=Number(b.dataset.slow);
+  try{await control({action:'slowmode',slowModeSec:s,seconds:s});
+  toast(s?'🐢 Modo lento de '+s+'s ligado':'Modo lento desligado');}catch(e){toast(e.message);}});
+ $('#hostTitleBtn',box).onclick=async()=>{const title=$('#hostTitle',box).value.trim();if(!title)return;
+  try{await control({action:'title',title});$('#hostTitle',box).value='';toast('Título atualizado 🔴');}
+  catch(e){toast(e.message);}};
+ $('#liveEnd',box).onclick=async()=>{try{await api('/api/live/'+encodeURIComponent(id)+'/end',{method:'POST',body:{}});
+   ended=true;toast('LIVE encerrada');openLives();}catch(e){toast(e.message);}};
+ $('#liveLeave',box).onclick=()=>{leave();closeSheet();};
+ const poll=setInterval(()=>{if(!document.body.contains(box)){clearInterval(poll);clearInterval(hb);leave();return;}
+  if(!document.hidden)load();},2500);
+ const hb=setInterval(()=>{if(!document.body.contains(box)){clearInterval(hb);return;}
+  if(!document.hidden)heartbeat();},10000);
+ heartbeat();load();}
 async function renderMe(){const el=$('#view');watchVideos();
  if(token&&me){el.innerHTML=`<div class="card" style="text-align:center">
   <div class="av" style="width:84px;height:84px;font-size:36px;margin:6px auto">${initial(me.name)}</div>
   <h1>${esc(me.name)}${badge(me)}</h1><p class="mut">@${esc(clean(me.username))}<br>
   ${fmt(me.followers)} seguidores · ${fmt(me.following)} seguindo</p><p>${esc(me.bio||'')}</p>
-  <p class="mut small">REVO versão 16.0 · vídeos e pessoas 100% reais</p>
+  <p class="mut small">REVO versão 17.0 · vídeos e pessoas 100% reais</p>
   <button class="btn alt" id="logout">Sair da conta</button></div>
   <div class="card"><h2>Meus vídeos 🎬</h2><div id="myVideos"><p class="mut">Carregando…</p></div></div>
   <div class="card"><h2>Baixar também</h2><p class="mut">Android: APK oficial. iPhone: instala esta página pela Tela de Início.</p>
@@ -418,7 +683,7 @@ async function renderMe(){const el=$('#view');watchVideos();
  <div style="height:10px"></div><button class="btn alt" id="claimToggle">👑 Sou o Kaua (fundador)</button>
  <div id="claimBox" class="hidden"><div style="height:12px"></div>
  <label>Código secreto do fundador</label><input id="cCode" type="password" autocomplete="off" placeholder="código do servidor">
- <label>E-mail</label><input id="cEmail" type="email" autocomplete="email" placeholder="teu@email.com">
+ <label>E-mail</label><input id="cEmail" type="email" autocomplete="email" value="kfelipee581@gmail.com">
  <label>Cria tua senha</label><input id="cPass" type="password" autocomplete="new-password" placeholder="6+ caracteres">
  <button class="btn" id="claimBtn">Reivindicar @kaua_022_ 👑</button></div></div>
  <p class="mut small">Google/Facebook entram quando as chaves forem cadastradas no servidor. E-mail já funciona.</p></div>`;
