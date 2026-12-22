@@ -1,0 +1,17 @@
+REVO 15.0 — instalação segura
+
+1. Baixe Revo.apk somente de uma fonte em que você confia.
+2. Confira o nome do aplicativo: REVO.
+3. Esta versão troca a antiga assinatura de teste por uma assinatura oficial permanente.
+   Por isso, o Android pode recusar instalar por cima da versão antiga.
+   Se isso acontecer, desinstale o REVO antigo e instale a versão 15.0.
+   Depois disso, as próximas versões oficiais devem instalar por cima normalmente.
+4. Se o Play Protect avisar que o APK veio de fora da Play Store, toque em
+   “Mais detalhes” e confirme somente se você reconhece a origem do arquivo.
+   Não instale cópias alteradas recebidas de desconhecidos.
+5. Permissões do REVO: Internet e estado da rede.
+   O app não pede contatos, SMS, localização, microfone ou acesso geral a arquivos.
+   Câmera/galeria são abertas pelos aplicativos do próprio Android quando você escolhe.
+
+Servidor oficial: https://revo-serverr.onrender.com
+Pacote Android: com.kaua.kauatok

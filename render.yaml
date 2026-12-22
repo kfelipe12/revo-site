@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: revo-download
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
