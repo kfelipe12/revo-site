@@ -1,4 +1,4 @@
-const CACHE = 'revo-pwa-v1';
+const CACHE = 'revo-pwa-v16'; // REVO 16.0
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png',
   './icons/maskable-192.png', './icons/maskable-512.png'];
@@ -13,8 +13,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // API do servidor: sempre rede (nunca cachear conta/feed/chat)
+  // API/mídia do servidor: sempre rede (nunca cachear conta/feed/chat/vídeo)
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/api/') || url.pathname.includes('/media/')) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((r) => {
       const copy = r.clone();

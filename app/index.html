@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0d0a1c">
-<meta name="description" content="REVO no iPhone e no Android: vídeos, comentários, republicações, chat e notificações. Grátis.">
+<meta name="description" content="REVO 16.0 no iPhone e no Android: vídeos reais, pessoas reais online, comentários, republicações, chat e LIVE. Grátis.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,63 +14,95 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>REVO — sua rede, seu ritmo</title>
+<title>REVO 16.0 — sua rede, seu ritmo</title>
 <style>
-:root{--bg:#0d0a1c;--card:#1a1433;--card2:#241b47;--txt:#fff;--mut:#b9b0d9;--vio:#7c5cff;--pink:#ff4d6d;--coral:#ff7a59;--green:#2ee6a8;--line:#ffffff22}
+:root{--bg:#0d0a1c;--card:#1a1433;--card2:#241b47;--txt:#fff;--mut:#b9b0d9;--vio:#7c5cff;--pink:#ff4d6d;--coral:#ff7a59;--green:#2ee6a8;--line:#ffffff22;--grad:linear-gradient(92deg,var(--vio),#b04dff 48%,var(--pink) 82%,var(--coral))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:radial-gradient(900px 500px at 85% -10%,#7c5cff55,transparent),radial-gradient(700px 500px at -10% 30%,#ff4d6d33,transparent),var(--bg);min-height:100dvh}
 button,input,textarea{font:inherit} button{cursor:pointer;border:0} a{color:#cdbfff}
 .wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
-header img{width:44px;height:44px;border-radius:13px} header b{font-size:26px;letter-spacing:.14em}
+header img{width:44px;height:44px;border-radius:13px;box-shadow:0 8px 22px #7c5cff66} header b{font-size:26px;letter-spacing:.14em}
 header small{display:block;color:var(--mut);letter-spacing:0;font-size:12px}
 .pill{margin-left:auto;background:#ffffff14;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 11px;font-size:12px;white-space:nowrap}
 .pill.on{color:var(--green)} .pill.off{color:#ffb86b}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 14px 34px #0008}
 h1{font-size:28px;line-height:1.12;margin:4px 0 8px} h2{margin:0 0 10px;font-size:20px}
 .mut{color:var(--mut)} .small{font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:14px 18px;font-weight:800;color:#fff;background:linear-gradient(92deg,var(--vio),#b04dff 48%,var(--pink) 82%,var(--coral));text-decoration:none;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:14px 18px;font-weight:800;color:#fff;background:var(--grad);text-decoration:none;width:100%}
 .btn.alt{background:#ffffff14;border:1px solid var(--line)} .btn.smallb{width:auto;padding:9px 14px;border-radius:999px;font-size:14px}
+.btn[disabled]{opacity:.55;pointer-events:none}
 .row{display:flex;gap:10px}.row>*{flex:1}
 input,textarea{width:100%;background:#0d0a1caa;border:1px solid var(--line);color:#fff;border-radius:14px;padding:13px 14px;margin:0 0 10px;outline:none}
 input:focus,textarea:focus{border-color:var(--vio)} label{font-size:13px;color:var(--mut);display:block;margin:0 0 5px}
 .hidden{display:none!important}
-.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs button{flex:1;padding:11px;border-radius:999px;background:#ffffff10;color:var(--mut);font-weight:700}
-.tabs button.act{background:linear-gradient(92deg,var(--vio),var(--pink));color:#fff}
-.video{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);margin:0 0 16px;background:linear-gradient(150deg,#3a2a7a,#7c5cff 45%,#ff4d6d);min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 16px 38px #0009}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs button{flex:1;padding:11px;border-radius:999px;background:#ffffff10;color:var(--mut);font-weight:700;border:1px solid transparent}
+.tabs button.act{background:var(--grad);color:#fff;box-shadow:0 8px 22px #ff4d6d44}
+/* feed: vídeo real em tela cheia do card */
+.video{position:relative;border-radius:26px;overflow:hidden;border:1px solid #ffffff2e;margin:0 0 16px;background:#000;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 42px #000a}
 .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.video .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:118px;text-shadow:0 18px 44px #0009}
-.video .meta{position:relative;padding:52px 16px 16px;background:linear-gradient(transparent,#000d 42%);z-index:2}
-.video .who{font-weight:900;font-size:18px}.video .cap{margin:5px 0}.video .tags{color:#d8ccff;font-size:13px}
-.rail{position:absolute;right:10px;bottom:92px;z-index:3;display:flex;flex-direction:column;gap:12px;align-items:center}
-.rail button{width:54px;height:54px;border-radius:50%;background:#0d0a1cb8;border:1px solid #ffffff38;color:#fff;font-size:23px;display:grid;place-items:center;backdrop-filter:blur(8px)}
-.rail button.act{background:linear-gradient(145deg,var(--pink),var(--coral))}
-.rail span{font-size:11px;font-weight:800;text-shadow:0 2px 8px #000;margin-top:-8px}
+.video .meta{position:relative;padding:64px 76px 16px 16px;background:linear-gradient(transparent,#000c 46%,#000e);z-index:2;pointer-events:none}
+.video .meta button{pointer-events:auto}
+.video .who{font-weight:900;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.video .cap{margin:5px 0;line-height:1.4}.video .tags{color:#d8ccff;font-size:13px}
 .badge{background:linear-gradient(92deg,#ffb86b,var(--coral));color:#23103a;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;vertical-align:2px}
+.followbtn{border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px;color:#fff;background:var(--grad);box-shadow:0 8px 20px #ff4d6d55;border:1px solid #ffffff33;transition:transform .12s}
+.followbtn:active{transform:scale(.96)}
+.followbtn.ing{background:#ffffff1c;color:#fff;box-shadow:none;border:1px solid #ffffff44;backdrop-filter:blur(8px)}
+/* trilho direito premium */
+.rail{position:absolute;right:10px;bottom:96px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail .av{width:52px;height:52px;font-size:21px;box-shadow:0 10px 24px #000a}
+.rail button{width:54px;height:54px;border-radius:50%;background:#0d0a1c99;border:1px solid #ffffff3d;color:#fff;font-size:23px;display:grid;place-items:center;backdrop-filter:blur(10px);box-shadow:0 10px 24px #0009;transition:transform .12s}
+.rail button:active{transform:scale(.92)}
+.rail button.act{background:linear-gradient(145deg,var(--pink),var(--coral));border-color:#ffffff66}
+.rail span{font-size:11px;font-weight:800;text-shadow:0 2px 8px #000;margin-top:-9px}
 .item{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)} .item:last-child{border-bottom:0}
-.av{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:linear-gradient(145deg,var(--vio),var(--pink));border:2px solid #ffffff55}
+.av{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:linear-gradient(145deg,var(--vio),var(--pink));border:2px solid #ffffff55;position:relative}
+.av .dot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#8b84ad;border:2.5px solid #1b1438}
+.av .dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}
 .item .grow{flex:1;min-width:0}.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onlinetxt{color:var(--green);font-weight:700}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(540px,calc(100% - 20px));z-index:20;display:flex;background:#17112ee8;border:1px solid var(--line);border-radius:26px;padding:8px;backdrop-filter:blur(16px);box-shadow:0 18px 44px #000b}
 nav button{flex:1;background:transparent;color:var(--mut);border-radius:19px;padding:8px 2px;font-size:11px;font-weight:800}
 nav button i{display:block;font-style:normal;font-size:21px;line-height:1.15}
 nav button.act{background:linear-gradient(145deg,#7c5cff55,#ff4d6d44);color:#fff}
 nav .create i{width:46px;height:46px;margin:-18px auto 1px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--vio),var(--pink),var(--coral));color:#fff;font-size:28px;box-shadow:0 10px 24px #ff4d6d66}
-.sheet{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:flex-end;justify-content:center}
-.sheet .box{width:min(560px,100%);max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#1b1438;border:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
-.msg{max-width:82%;padding:11px 14px;border-radius:19px;margin:0 0 9px;background:#ffffff14;line-height:1.35;overflow-wrap:anywhere}
-.msg.me{margin-left:auto;background:linear-gradient(120deg,var(--vio),var(--pink))}
+/* sheet premium (comentários/chat/live) */
+.sheet{position:fixed;inset:0;z-index:30;background:#000b;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{width:min(560px,100%);max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#241b47,#17112e);border:1px solid #ffffff2e;border-bottom:0;border-radius:28px 28px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px #000c}
+.handle{width:46px;height:5px;border-radius:99px;background:#ffffff40;margin:2px auto 14px}
+.comment{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #ffffff14}
+.comment .av{width:40px;height:40px;font-size:16px}
+.comment .grow{flex:1;min-width:0}.comment small{color:var(--mut)}
+.replybtn{background:#ffffff14;border:1px solid var(--line);color:#e8e2ff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;margin-top:6px}
+/* chat */
+.chathead{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.chatlist{display:flex;flex-direction:column}
+.msg{max-width:82%;padding:11px 15px;border-radius:20px 20px 20px 6px;margin:0 0 9px;background:#ffffff17;border:1px solid #ffffff14;line-height:1.4;overflow-wrap:anywhere;align-self:flex-start}
+.msg.me{margin-left:auto;border-radius:20px 20px 6px 20px;background:var(--grad);border:0;align-self:flex-end;box-shadow:0 8px 20px #ff4d6d33}
+.composer{position:sticky;bottom:0;background:#1d163de8;backdrop-filter:blur(14px);padding:10px 0 calc(4px + env(safe-area-inset-bottom));z-index:2}
+.composer .bar{display:flex;gap:9px;align-items:flex-end;background:#0d0a1cd9;border:1px solid #ffffff2e;border-radius:26px;padding:6px 6px 6px 16px}
+.composer textarea,.composer input{flex:1;background:transparent;border:0;margin:0;padding:9px 0;resize:none;max-height:110px}
+.sendbtn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-size:19px;display:grid;place-items:center;box-shadow:0 8px 20px #ff4d6d55}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;background:#fff;color:#17112e;font-weight:800;border-radius:999px;padding:11px 17px;box-shadow:0 14px 34px #000a;max-width:calc(100% - 28px);text-align:center}
 .steps{margin:10px 0 0;padding-left:22px;line-height:1.65;color:var(--mut)} .steps b{color:#fff}
 .install{display:flex;gap:13px;align-items:center}.install img{width:58px;height:58px;border-radius:16px}
-@media(min-width:700px){.video{min-height:520px}}
-.composer{position:sticky;bottom:0;background:#1b1438f2;backdrop-filter:blur(14px);padding:10px 0 calc(4px + env(safe-area-inset-bottom));z-index:2}.composer input,.composer textarea{margin:0}.livechat{max-height:42dvh;overflow:auto;padding:4px 2px}.giftrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.giftrow button{flex:1;min-width:68px}
+.empty{text-align:center;padding:38px 22px}
+.empty .big{font-size:54px;line-height:1.1}
+.filepick{display:block;border:2px dashed #ffffff38;border-radius:20px;padding:26px 16px;text-align:center;background:#ffffff08;cursor:pointer;margin:0 0 12px}
+.filepick b{display:block;font-size:17px;margin:6px 0 2px}
+#preview{width:100%;max-height:340px;border-radius:18px;background:#000;margin:0 0 12px}
+progress{width:100%;height:10px;accent-color:var(--pink);margin:0 0 12px}
+@media(min-width:700px){.video{min-height:560px}}
+.livechat{max-height:42dvh;overflow:auto;padding:4px 2px;display:flex;flex-direction:column}
+.giftrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.giftrow button{flex:1;min-width:68px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
+  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>versão 16.0 · sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
   <section id="installCard" class="card hidden">
     <div class="install"><img src="icons/icon-192.png" alt=""><div><h2 style="margin:0">Instala o REVO grátis</h2><div class="mut small" id="installText">Na tela inicial, igual app de loja.</div></div></div>
     <div style="height:12px"></div><button class="btn" id="installBtn">📲 Instalar no celular</button>
@@ -91,194 +123,331 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=u=>String(u||'').replace(/^@/,'');
 const fmt=n=>{n=Number(n||0);return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(n);};
-let token=localStorage.getItem('revo_token')||'',me=null,videos=[],deferredInstall=null;
+const mediaSrc=u=>!u?'':(String(u).startsWith('/')?API+u:u);
+const ago=t=>{if(!t)return'nunca visto';const s=Math.max(0,(Date.now()-t)/1000|0);
+ if(s<45)return'online agora';if(s<3600)return'visto há '+Math.max(1,s/60|0)+' min';
+ if(s<86400)return'visto há '+(s/3600|0)+' h';return'visto há '+(s/86400|0)+' d';};
+let token=localStorage.getItem('revo_token')||'',me=null,videos=[],deferredInstall=null,observer=null;
 try{me=JSON.parse(localStorage.getItem('revo_me')||'null');}catch(e){}
-const DEMO=[
-{id:'demo1',username:'@kaua_022_',name:'Kaua',caption:'Bem-vindo ao REVO 👑 eu sou o Kaua, fundador da rede. Cria tua conta e bora!',tags:'#revo #fundador #oficial',song:'som original - kaua_022_',emoji:'👑',likes:842000,comments:12400,reposts:56200,founder:true,verified:true},
-{id:'demo2',username:'@lia.danca',name:'Lia',caption:'Tutorial de dança em 15 segundos',tags:'#danca #tutorial #revo',song:'batida do verão',emoji:'💃',likes:128400,comments:1248,reposts:2800},
-{id:'demo3',username:'@ze.humor',name:'Zé Humor',caption:'Quando o Wi-Fi cai no meio da live 😂',tags:'#humor #revo',song:'som original',emoji:'😂',likes:96400,comments:842,reposts:1900}];
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toastRoot').append(d);setTimeout(()=>d.remove(),3200);}
 async function api(path,opts={}){const r=await fetch(API+path,{method:opts.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opts.body?JSON.stringify(opts.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('erro '+r.status));return j;}
 function setNet(t,c){const n=$('#net');n.textContent=t;n.className='pill '+(c||'');}
-function saveAuth(j){token=j.token;me=j.user;localStorage.setItem('revo_token',token);localStorage.setItem('revo_me',JSON.stringify(me));}
+function saveAuth(j){token=j.token;me=j.user;localStorage.setItem('revo_token',token);localStorage.setItem('revo_me',JSON.stringify(me));presence();}
 function needLogin(){if(token)return false;toast('Entra na conta primeiro 👑');go('me');return true;}
 function bindEnter(el,fn){if(!el)return;el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fn();}});}
-function badge(v){return(v.founder||v.verified||clean(v.username)==='kaua_022_')?' <span class="badge">👑 Fundador</span>':'';}
-function videoCard(v){const media=v.mediaUrl?`<video src="${esc(v.mediaUrl)}" controls playsinline preload="metadata"></video>`:`<div class="emoji">${esc(v.emoji||'🎬')}</div>`;
-return `<article class="video" data-id="${esc(v.id)}">${media}<div class="rail">
-<button data-act="like" class="${v.likedByMe?'act':''}" aria-label="Curtir">♥</button><span>${fmt(v.likes)}</span>
-<button data-act="comments" aria-label="Comentários">💬</button><span>${fmt(v.comments)}</span>
-<button data-act="repost" class="${v.repostedByMe?'act':''}" aria-label="Republicar">🔁</button><span>${fmt(v.reposts)}</span>
-<button data-act="share" aria-label="Compartilhar">➤</button><span>${fmt(v.shares)}</span></div>
-<div class="meta"><div class="who">${esc(v.name||clean(v.username))}${badge(v)}</div><div class="mut small">${esc(v.username)}</div>
-<p class="cap">${esc(v.caption)}</p><div class="tags">${esc(v.tags||'')}</div><div class="small">♫ ${esc(v.song||'som original')}</div>
-<div style="height:10px"></div><div class="row"><button class="btn alt smallb" data-act="follow">Seguir</button>
-<button class="btn alt smallb" data-act="who-reposted">quem republicou</button></div></div></article>`;}
-function bindVideos(root){root.querySelectorAll('.video').forEach(card=>{const id=card.dataset.id,v=videos.find(x=>String(x.id)===id)||{};
-card.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const act=b.dataset.act;try{
-if(act==='comments')return openComments(v); if(act==='who-reposted')return openReposts(v);
-if(act==='share'){const data={title:'REVO',text:(v.caption||'')+' — no REVO',url:location.href};
-if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast('Link copiado 🔗');}
-if(!String(id).startsWith('demo'))api(`/api/videos/${encodeURIComponent(id)}/share`,{method:'POST',body:{}}).catch(()=>{});return;}
-if(needLogin())return;
-if(String(id).startsWith('demo')){b.classList.toggle('act');toast('Entra online pra valer no servidor 🌐');return;}
-if(act==='like'){const j=await api(`/api/videos/${encodeURIComponent(id)}/like`,{method:'POST',body:{}});b.classList.toggle('act',!!j.liked);}
-if(act==='repost'){const j=await api(`/api/videos/${encodeURIComponent(id)}/repost`,{method:'POST',body:{}});b.classList.toggle('act',!!j.reposted);toast(j.reposted?'Republicado 🔁':'Republicação desfeita');}
-if(act==='follow'){const j=await api(`/api/users/${encodeURIComponent(clean(v.username))}/follow`,{method:'POST',body:{}});b.textContent=j.following?'Seguindo':'Seguir';toast(j.following?'Seguindo '+v.username:'Deixou de seguir');}
-}catch(e){toast(e.message);}});});}
-async function loadFeed(el,following=false){el.innerHTML='<div class="card"><h2>Carregando vídeos…</h2><p class="mut">Servidor grátis pode demorar pra acordar.</p></div>';
-try{const j=await api('/api/feed?limit=30'+(following?'&following=1':''));videos=j.videos&&j.videos.length?j.videos:DEMO;
-setNet(token?'online conectado 🌐':'online — entra na conta','on');}
-catch(e){videos=DEMO;setNet(navigator.onLine?'servidor acordando…':'offline — shell salvo','off');}
-el.innerHTML=videos.map(videoCard).join('');bindVideos(el);}
-function sheet(html){$('#sheetRoot').innerHTML=`<div class="sheet" id="sheet"><div class="box">${html}</div></div>`;
-$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};return $('.box');}
+function badge(v){return(v&&(v.founder||v.authorFounder))?' <span class="badge">👑 Fundador</span>':(v&&v.verified?' <span class="badge">✔ Verificado</span>':'');}
+const initial=n=>esc(String(n||'?').replace('@','').trim()[0]?.toUpperCase()||'?');
+/* presença real: heartbeat enquanto o app está aberto */
+async function presence(){if(!token)return;try{await api('/api/presence',{method:'POST',body:{}});}catch(e){}}
+setInterval(()=>{if(!document.hidden)presence();},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)presence();});
+
+function followBtn(username,following){return `<button class="followbtn ${following?'ing':''}" data-follow="${esc(clean(username))}">${following?'Seguindo':'Seguir'}</button>`;}
+function bindFollow(root){root.querySelectorAll('[data-follow]').forEach(b=>b.onclick=async e=>{e.stopPropagation();if(needLogin())return;
+ if(me&&clean(b.dataset.follow)===clean(me.username))return toast('Esse é você 👑');
+ try{const j=await api(`/api/users/${encodeURIComponent(b.dataset.follow)}/follow`,{method:'POST',body:{}});
+ b.textContent=j.following?'Seguindo':'Seguir';b.classList.toggle('ing',!!j.following);
+ toast(j.following?'Seguindo @'+b.dataset.follow:'Deixou de seguir');}catch(err){toast(err.message);}});}
+
+function videoCard(v){const mine=me&&clean(v.username)===clean(me.username);
+return `<article class="video" data-id="${esc(v.id)}">
+<video src="${esc(mediaSrc(v.mediaUrl))}" autoplay muted loop playsinline controls preload="metadata"></video>
+<div class="rail"><div class="av">${initial(v.name||v.username)}</div>
+<button data-act="like" class="${v.likedByMe?'act':''}" aria-label="Curtir">♥</button><span data-count="likes">${fmt(v.likes)}</span>
+<button data-act="comments" aria-label="Comentários">💬</button><span data-count="comments">${fmt(v.comments)}</span>
+<button data-act="repost" class="${v.repostedByMe?'act':''}" aria-label="Republicar">🔁</button><span data-count="reposts">${fmt(v.reposts)}</span>
+<button data-act="share" aria-label="Compartilhar">➤</button><span data-count="shares">${fmt(v.shares)}</span></div>
+<div class="meta"><div class="who">${esc(v.name||clean(v.username))}${badge(v)}${mine?'':followBtn(v.username,v.followingByMe)}</div>
+<div class="mut small">${esc(v.username)}</div><p class="cap">${esc(v.caption)}</p>
+<div class="tags">${esc(v.tags||'')}</div><div class="small">♫ ${esc(v.song||'som original')}</div>
+<div style="height:10px"></div><button class="btn alt smallb" data-act="who-reposted">quem republicou</button></div></article>`;}
+function bindVideos(root){bindFollow(root);
+ root.querySelectorAll('.video').forEach(card=>{const id=card.dataset.id,v=videos.find(x=>String(x.id)===id)||{};
+ const vid=card.querySelector('video');
+ if(vid&&observer)observer.observe(vid);
+ card.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const act=b.dataset.act;try{
+ if(act==='comments')return openComments(v); if(act==='who-reposted')return openReposts(v);
+ if(act==='share'){const data={title:'REVO',text:(v.caption||'')+' — no REVO',url:location.href};
+  if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast('Link copiado 🔗');}
+  api(`/api/videos/${encodeURIComponent(id)}/share`,{method:'POST',body:{}}).then(j=>{
+   const c=card.querySelector('[data-count=shares]');if(c)c.textContent=fmt(j.shares);}).catch(()=>{});return;}
+ if(needLogin())return;
+ if(act==='like'){const j=await api(`/api/videos/${encodeURIComponent(id)}/like`,{method:'POST',body:{}});
+  b.classList.toggle('act',!!j.liked);card.querySelector('[data-count=likes]').textContent=fmt(j.likes);}
+ if(act==='repost'){const j=await api(`/api/videos/${encodeURIComponent(id)}/repost`,{method:'POST',body:{}});
+  b.classList.toggle('act',!!j.reposted);card.querySelector('[data-count=reposts]').textContent=fmt(j.reposts);
+  toast(j.reposted?'Republicado 🔁':'Republicação desfeita');}
+ }catch(e){toast(e.message);}});});}
+function watchVideos(){if(observer)observer.disconnect();
+ observer=new IntersectionObserver(es=>es.forEach(e=>{const vid=e.target;
+  if(e.intersectionRatio>=0.55)vid.play().catch(()=>{});else vid.pause();}),{threshold:[0,0.55,1]});}
+function emptyFeed(following){return `<div class="card empty"><div class="big">🎬</div>
+<h2>${following?'Nada de quem tu segue ainda':'Nenhum vídeo real ainda'}</h2>
+<p class="mut">${following?'Segue mais gente real na aba Pessoas ou posta o teu.':'O REVO 16.0 não tem vídeo de mentira: o feed enche com vídeo de verdade, enviado por gente de verdade. Seja o primeiro!'}</p>
+<button class="btn" onclick="go('create')">＋ Postar meu vídeo</button></div>`;}
+async function loadFeed(el,following=false){watchVideos();
+ el.innerHTML='<div class="card"><h2>Carregando vídeos reais…</h2><p class="mut">Servidor grátis pode demorar pra acordar.</p></div>';
+ try{const j=await api('/api/feed?limit=30'+(following?'&following=1':''));videos=(j.videos||[]).filter(v=>v.mediaUrl);
+  setNet(token?'online conectado 🌐':'online — entra na conta','on');
+  el.innerHTML=videos.length?videos.map(videoCard).join(''):emptyFeed(following);bindVideos(el);}
+ catch(e){videos=[];setNet(navigator.onLine?'servidor acordando…':'offline — shell salvo','off');
+  el.innerHTML=`<div class="card empty"><div class="big">🌐</div><h2>Servidor acordando…</h2>
+  <p class="mut">Não consegui falar com o REVO agora (${esc(e.message)}). Sem vídeo fingido por aqui — tenta de novo em instantes.</p>
+  <button class="btn" id="retryFeed">Tentar de novo</button></div>`;
+  $('#retryFeed',el).onclick=()=>loadFeed(el,following);}}
+function sheet(html){$('#sheetRoot').innerHTML=`<div class="sheet" id="sheet"><div class="box"><div class="handle"></div>${html}</div></div>`;
+ $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};return $('.box');}
 function closeSheet(){$('#sheetRoot').innerHTML='';}
-async function openComments(v){const box=sheet(`<h2>Comentários</h2><div id="clist" class="mut">Carregando…</div><div style="height:12px"></div>
-<div class="composer"><div class="row"><textarea id="ctext" rows="1" enterkeyhint="send" placeholder="Comenta aí, mano…"></textarea><button class="btn smallb" id="csend" style="flex:0 0 auto">Enviar</button></div></div>
+async function openComments(v){const box=sheet(`<h2>Comentários 💬</h2><div id="clist" class="mut">Carregando…</div>
+<div class="composer"><div class="bar"><textarea id="ctext" rows="1" enterkeyhint="send" placeholder="Comenta aí, mano…"></textarea>
+<button class="sendbtn" id="csend" aria-label="Enviar">➤</button></div></div>
 <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
-const render=list=>{if(!list.length){$('#clist',box).innerHTML='<p class="mut">Nenhum comentário ainda. Seja o primeiro!</p>';return;}$('#clist',box).innerHTML=list.map(c=>`<div class="item"><div class="av">${esc((c.name||'?')[0].toUpperCase())}</div>
-<div class="grow"><b>${esc(c.name)}${badge(c)}</b><small>${esc(c.username)}</small><div>${c.replyTo?'↳ '+esc(c.replyTo)+' ':''}${esc(c.text)}</div><button class="btn alt smallb" data-reply="${esc(c.username)}">Responder</button></div></div>`).join('');
-box.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{box.dataset.replyTo=b.dataset.reply;const t=$('#ctext',box);t.placeholder='Responder '+b.dataset.reply+'…';t.focus();});};
-if(String(v.id).startsWith('demo'))render([]);
-else{try{render((await api(`/api/videos/${encodeURIComponent(v.id)}/comments`)).comments||[]);}catch(e){$('#clist',box).textContent=e.message;}}
-bindEnter($('#ctext',box),()=>$('#csend',box).click());setTimeout(()=>$('#ctext',box).focus(),80);
-$('#csend',box).onclick=async()=>{if(needLogin())return;const text=$('#ctext',box).value.trim();if(!text)return;
-try{await api(`/api/videos/${encodeURIComponent(v.id)}/comments`,{method:'POST',body:{text,replyTo:box.dataset.replyTo||''}});toast('Comentário postado 💬');openComments(v);}catch(e){toast(e.message);}};}
+ const render=list=>{if(!list.length){$('#clist',box).innerHTML='<p class="mut">Nenhum comentário ainda. Seja o primeiro!</p>';return;}
+  $('#clist',box).innerHTML=list.map(c=>`<div class="comment"><div class="av">${initial(c.name||c.username)}</div>
+  <div class="grow"><b>${esc(c.name)}${badge(c)}</b> <small>${esc(c.username)}</small>
+  <div>${c.replyTo?'↳ <b>'+esc(c.replyTo)+'</b> ':''}${esc(c.text)}</div>
+  <button class="replybtn" data-reply="${esc(c.username)}">Responder</button></div></div>`).join('');
+  box.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{box.dataset.replyTo=b.dataset.reply;
+   const t=$('#ctext',box);t.placeholder='Responder '+b.dataset.reply+'…';t.focus();});};
+ try{render((await api(`/api/videos/${encodeURIComponent(v.id)}/comments`)).comments||[]);}
+ catch(e){$('#clist',box).textContent=e.message;}
+ bindEnter($('#ctext',box),()=>$('#csend',box).click());setTimeout(()=>$('#ctext',box).focus(),80);
+ $('#csend',box).onclick=async()=>{if(needLogin())return;const text=$('#ctext',box).value.trim();if(!text)return;
+  try{await api(`/api/videos/${encodeURIComponent(v.id)}/comments`,{method:'POST',body:{text,replyTo:box.dataset.replyTo||''}});
+  toast('Comentário postado 💬');openComments(v);}catch(e){toast(e.message);}};}
 async function openReposts(v){const box=sheet(`<h2>Quem republicou 🔁</h2><div id="rlist" class="mut">Carregando…</div>
 <div style="height:12px"></div><button class="btn" id="rbtn">Republicar no meu perfil</button>
 <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);let list=[];
-if(!String(v.id).startsWith('demo')){try{list=(await api(`/api/videos/${encodeURIComponent(v.id)}/reposts`)).repostedBy||[];}catch(e){toast(e.message);}}
-$('#rlist',box).innerHTML=list.length?list.map(u=>`<div class="item"><div class="av">${esc((u.name||'?')[0].toUpperCase())}</div>
-<div class="grow"><b>${esc(u.name)}${badge(u)}</b><small>${esc(u.username)} · republicou</small></div></div>`).join('')
-:'<p class="mut">Ninguém republicou ainda. Seja o primeiro!</p>';
-$('#rbtn',box).onclick=async()=>{if(needLogin())return;try{const j=await api(`/api/videos/${encodeURIComponent(v.id)}/repost`,{method:'POST',body:{}});
-toast(j.reposted?'Republicado 🔁':'Republicação desfeita');openReposts(v);}catch(e){toast(e.message);}};}
-function renderFeed(){const el=$('#view');el.innerHTML=`<div class="tabs"><button class="act" id="tFor">Pra ti</button><button id="tFol">Seguindo</button><button id="tLive">🔴 LIVE</button></div><div id="feedList"></div>`;
-$('#tLive').onclick=openLives;
-$('#tFor').onclick=()=>{$('#tFor').classList.add('act');$('#tFol').classList.remove('act');loadFeed($('#feedList'));};
-$('#tFol').onclick=()=>{if(needLogin())return;$('#tFol').classList.add('act');$('#tFor').classList.remove('act');loadFeed($('#feedList'),true);};
-loadFeed($('#feedList'));}
-async function renderExplore(){const el=$('#view');
-el.innerHTML=`<div class="card"><h2>Explorar</h2><input id="q" placeholder="Busca pessoa, vídeo ou #hashtag"><button class="btn" id="qbtn">Buscar</button></div><div id="res"></div>`;
-const run=async()=>{try{const j=await api('/api/search?q='+encodeURIComponent($('#q').value.trim()));videos=j.videos||[];
-$('#res').innerHTML=(j.users||[]).map(u=>`<div class="card item" style="margin-bottom:10px"><div class="av">${esc((u.name||'?')[0].toUpperCase())}</div>
-<div class="grow"><b>${esc(u.name)}${badge(u)}</b><small>@${esc(clean(u.username))} · ${fmt(u.followers)} seguidores</small></div>
-<button class="btn smallb" data-follow="${esc(clean(u.username))}">Seguir</button></div>`).join('')+videos.map(videoCard).join('');
-bindVideos($('#res'));$('#res').querySelectorAll('[data-follow]').forEach(b=>b.onclick=async()=>{if(needLogin())return;
-try{const r=await api(`/api/users/${encodeURIComponent(b.dataset.follow)}/follow`,{method:'POST',body:{}});b.textContent=r.following?'Seguindo':'Seguir';}catch(e){toast(e.message);}});
-}catch(e){toast(e.message);}};
-$('#qbtn').onclick=run;run();}
-function renderCreate(){$('#view').innerHTML=`<div class="card"><h1>Criar no REVO</h1>
-<p class="mut">Posta legenda e, se tiver, link do vídeo. Upload direto de arquivo entra com storage depois.</p>
-<label>Legenda</label><textarea id="cap" rows="3" placeholder="Meu vídeo novo 🔥"></textarea>
-<label>Hashtags</label><input id="tags" value="#revo"><label>Link do vídeo (opcional)</label>
-<input id="media" inputmode="url" placeholder="https://…/video.mp4"><button class="btn" id="pub">Publicar</button></div>`;
-$('#pub').onclick=async()=>{if(needLogin())return;try{await api('/api/videos',{method:'POST',body:{caption:$('#cap').value,tags:$('#tags').value,mediaUrl:$('#media').value,emoji:'🎬'}});
-toast('Vídeo publicado 🎬');go('feed');}catch(e){toast(e.message);}};}
+ try{list=(await api(`/api/videos/${encodeURIComponent(v.id)}/reposts`)).repostedBy||[];}catch(e){toast(e.message);}
+ $('#rlist',box).innerHTML=list.length?list.map(u=>`<div class="item"><div class="av">${initial(u.name)}</div>
+ <div class="grow"><b>${esc(u.name)}${badge(u)}</b><small>${esc(u.username)} · republicou</small></div></div>`).join('')
+ :'<p class="mut">Ninguém republicou ainda. Seja o primeiro!</p>';
+ $('#rbtn',box).onclick=async()=>{if(needLogin())return;
+  try{const j=await api(`/api/videos/${encodeURIComponent(v.id)}/repost`,{method:'POST',body:{}});
+  toast(j.reposted?'Republicado 🔁':'Republicação desfeita');openReposts(v);}catch(e){toast(e.message);}};}
+function renderFeed(){const el=$('#view');
+ el.innerHTML=`<div class="tabs"><button class="act" id="tFor">Pra ti</button><button id="tFol">Seguindo</button><button id="tLive">🔴 LIVE</button></div><div id="feedList"></div>`;
+ $('#tLive').onclick=openLives;
+ $('#tFor').onclick=()=>{$('#tFor').classList.add('act');$('#tFol').classList.remove('act');loadFeed($('#feedList'));};
+ $('#tFol').onclick=()=>{if(needLogin())return;$('#tFol').classList.add('act');$('#tFor').classList.remove('act');loadFeed($('#feedList'),true);};
+ loadFeed($('#feedList'));}
+function personRow(p){const mine=me&&clean(p.username)===clean(me.username);
+ return `<div class="item"><div class="av">${initial(p.name||p.username)}<span class="dot ${p.online?'on':''}"></span></div>
+ <div class="grow" data-chat="${esc(clean(p.username))}" style="cursor:pointer"><b>${esc(p.name)}${badge(p)}</b>
+ <small>${esc(p.username)} · <span class="${p.online?'onlinetxt':''}">${p.online?'online agora':ago(p.lastSeen)}</span> · ${fmt(p.followers)} seguidores</small></div>
+ ${mine?'<span class="mut small">você</span>':followBtn(p.username,p.followingByMe)}</div>`;}
+async function loadPeople(el){el.innerHTML='<p class="mut">Carregando pessoas reais…</p>';
+ try{const j=await api('/api/people');const people=j.people||[];
+  el.innerHTML=people.length?people.map(personRow).join('')
+   :'<p class="mut">Nenhuma conta real ainda além da tua. Chama a galera pra criar conta!</p>';
+  bindFollow(el);el.querySelectorAll('[data-chat]').forEach(d=>d.onclick=()=>{if(needLogin())return;openChat(d.dataset.chat);});
+ }catch(e){el.innerHTML='<p class="mut">'+esc(e.message)+'</p>';}}
+async function renderExplore(){const el=$('#view');watchVideos();
+ el.innerHTML=`<div class="card"><h2>Explorar</h2><input id="q" placeholder="Busca pessoa real, vídeo ou #hashtag">
+ <button class="btn" id="qbtn">Buscar</button></div>
+ <div class="card"><h2>Pessoas reais 👥</h2><div id="peopleList"></div></div><div id="res"></div>`;
+ loadPeople($('#peopleList'));
+ const run=async()=>{const q=$('#q').value.trim();if(!q){$('#res').innerHTML='';return;}
+  try{const j=await api('/api/search?q='+encodeURIComponent(q));videos=(j.videos||[]).filter(v=>v.mediaUrl);
+   const users=(j.users||[]).map(u=>`<div class="card item" style="margin-bottom:10px"><div class="av">${initial(u.name)}</div>
+   <div class="grow"><b>${esc(u.name)}${badge(u)}</b><small>@${esc(clean(u.username))} · ${fmt(u.followers)} seguidores</small></div>
+   ${followBtn(u.username,false)}</div>`).join('');
+   $('#res').innerHTML=(users||'')+(videos.length?videos.map(videoCard).join('')
+    :'<div class="card empty"><div class="big">🔍</div><h2>Nada encontrado</h2><p class="mut">Nenhum vídeo real com “'+esc(q)+'” ainda.</p></div>');
+   bindVideos($('#res'));
+  }catch(e){toast(e.message);}};
+ $('#qbtn').onclick=run;bindEnter($('#q'),run);}
+function renderCreate(){let file=null,previewUrl='';
+ $('#view').innerHTML=`<div class="card"><h1>Criar no REVO 🎬</h1>
+ <p class="mut">Escolhe um vídeo de verdade do teu celular (MP4, WebM, MOV ou M4V, até 50 MB). Ele sobe pro servidor e entra no feed de todo mundo.</p>
+ <label class="filepick" for="vfile"><span style="font-size:40px">📹</span><b id="fileLabel">Escolher vídeo</b>
+ <span class="mut small">toca pra abrir a galeria / arquivos</span></label>
+ <input id="vfile" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/*" class="hidden">
+ <video id="preview" class="hidden" controls playsinline muted loop></video>
+ <label>Legenda</label><textarea id="cap" rows="3" placeholder="Meu vídeo novo 🔥"></textarea>
+ <label>Hashtags</label><input id="tags" value="#revo">
+ <progress id="upbar" class="hidden" max="100" value="0"></progress>
+ <button class="btn" id="pub">Publicar vídeo</button></div>`;
+ $('#vfile').onchange=e=>{file=e.target.files[0]||null;if(!file)return;
+  if(file.size>50*1024*1024){toast('Vídeo maior que 50 MB 😬');file=null;return;}
+  $('#fileLabel').textContent=file.name+' · '+(file.size/1048576).toFixed(1).replace('.',',')+' MB';
+  if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);
+  const pv=$('#preview');pv.src=previewUrl;pv.classList.remove('hidden');pv.play().catch(()=>{});};
+ $('#pub').onclick=async()=>{if(needLogin())return;
+  if(!file)return toast('Escolhe o arquivo do vídeo primeiro 📹');
+  const caption=$('#cap').value.trim();if(!caption)return toast('Escreve uma legenda ✍️');
+  const btn=$('#pub'),bar=$('#upbar');btn.disabled=true;btn.textContent='Enviando vídeo…';bar.classList.remove('hidden');
+  try{const up=await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();
+    xhr.open('POST',API+'/api/uploads/video');
+    xhr.setRequestHeader('Authorization','Bearer '+token);
+    xhr.setRequestHeader('Content-Type',file.type||'video/mp4');
+    xhr.upload.onprogress=e=>{if(e.lengthComputable)bar.value=Math.round(e.loaded/e.total*100);};
+    xhr.onload=()=>{let j={};try{j=JSON.parse(xhr.responseText);}catch(_){}
+     xhr.status>=200&&xhr.status<300?resolve(j):reject(new Error(j.error||('erro '+xhr.status)));};
+    xhr.onerror=()=>reject(new Error('falha de rede no upload'));xhr.send(file);});
+   btn.textContent='Publicando…';
+   await api('/api/videos',{method:'POST',body:{caption,tags:$('#tags').value,mediaUrl:up.mediaUrl,emoji:'🎬'}});
+   toast('Vídeo publicado 🎬');go('feed');
+  }catch(e){toast(e.message);btn.disabled=false;btn.textContent='Publicar vídeo';bar.classList.add('hidden');}};}
 async function renderInbox(){const el=$('#view');
-if(!token){el.innerHTML=`<div class="card"><h1>Caixa</h1><p class="mut">Entra na conta pra ver notificações e mensagens reais.</p>
-<button class="btn" onclick="go('me')">Entrar / criar conta</button></div>`;return;}
-el.innerHTML=`<div class="tabs"><button class="act" id="tN">Notificações</button><button id="tM">Mensagens</button></div><div id="inboxList" class="card">Carregando…</div>`;
-const notif=async()=>{try{const j=await api('/api/notifications');
-$('#inboxList').innerHTML=(j.notifications||[]).length?j.notifications.map(n=>`<div class="item"><div class="av">${esc((n.fromName||n.from||'?').replace('@','')[0].toUpperCase())}</div>
-<div class="grow"><b>${esc(n.fromName||n.from)}</b><small>${esc(n.text||n.type||'atividade no REVO')}</small></div></div>`).join('')
-:'<p class="mut">Nada por aqui ainda.</p>';api('/api/notifications/read-all',{method:'POST',body:{}}).catch(()=>{});
-}catch(e){$('#inboxList').textContent=e.message;}};
-const msgs=async()=>{try{const j=await api('/api/conversations');
-$('#inboxList').innerHTML=`<label>Nova conversa (@usuário)</label><div class="row"><input id="newTo" placeholder="@kaua_022_">
-<button class="btn smallb" id="newChat" style="flex:0 0 auto">Abrir</button></div>`+((j.conversations||[]).length?j.conversations.map(c=>
-`<div class="item" data-chat="${esc(clean(c.username))}" style="cursor:pointer"><div class="av">${esc((c.name||'?')[0].toUpperCase())}</div>
-<div class="grow"><b>${esc(c.name)}${badge(c)}</b><small>${esc(c.username)}${c.unread?' · '+c.unread+' não lida(s)':''}</small></div><span>›</span></div>`).join('')
-:'<p class="mut">Nenhuma conversa ainda.</p>');
-$('#newChat').onclick=()=>openChat(clean($('#newTo').value));
-$('#inboxList').querySelectorAll('[data-chat]').forEach(d=>d.onclick=()=>openChat(d.dataset.chat));
-}catch(e){$('#inboxList').textContent=e.message;}};
-$('#tN').onclick=()=>{$('#tN').classList.add('act');$('#tM').classList.remove('act');notif();};
-$('#tM').onclick=()=>{$('#tM').classList.add('act');$('#tN').classList.remove('act');msgs();};notif();}
-async function openChat(user){if(!user)return toast('Digita o @ da pessoa');
-const box=sheet(`<h2>@${esc(user)}</h2><div id="chatList" class="mut">Carregando…</div><div style="height:10px"></div>
-<div class="composer"><div class="row"><input id="chatText" enterkeyhint="send" autocomplete="off" placeholder="Enviar mensagem…" style="margin:0">
-<button class="btn smallb" id="chatSend" style="flex:0 0 auto">Enviar</button></div></div>
-<div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
-const load=async()=>{try{const j=await api('/api/messages/'+encodeURIComponent(user));
-$('#chatList',box).innerHTML=(j.messages||[]).length?j.messages.map(m=>`<div class="msg ${clean(m.from)===(me&&clean(me.username))?'me':''}">${esc(m.text)}${m.video?'<br><b>🎬 '+esc(m.video.caption||'vídeo')+'</b>':''}</div>`).join('')
-:'<p class="mut">Começa a conversa aí 💬</p>';api(`/api/messages/${encodeURIComponent(user)}/read`,{method:'POST',body:{}}).catch(()=>{});
-}catch(e){$('#chatList',box).textContent=e.message;}};
-bindEnter($('#chatText',box),()=>$('#chatSend',box).click());setTimeout(()=>$('#chatText',box).focus(),80);
-$('#chatSend',box).onclick=async()=>{const text=$('#chatText',box).value.trim();if(!text)return;
-try{await api('/api/messages/'+encodeURIComponent(user),{method:'POST',body:{text}});$('#chatText',box).value='';load();}catch(e){toast(e.message);}};load();}
-
+ if(!token){el.innerHTML=`<div class="card empty"><div class="big">✉️</div><h1>Caixa</h1>
+ <p class="mut">Entra na conta pra ver notificações, mensagens e quem tá online de verdade.</p>
+ <button class="btn" onclick="go('me')">Entrar / criar conta</button></div>`;return;}
+ el.innerHTML=`<div class="tabs"><button class="act" id="tN">Notificações</button><button id="tM">Mensagens</button><button id="tP">Pessoas</button></div>
+ <div id="inboxList" class="card">Carregando…</div>`;
+ const setTab=id=>['tN','tM','tP'].forEach(t=>$('#'+t).classList.toggle('act',t===id));
+ const notif=async()=>{setTab('tN');try{const j=await api('/api/notifications');
+  $('#inboxList').innerHTML=(j.notifications||[]).length?j.notifications.map(n=>
+   `<div class="item"><div class="av">${initial(n.name||n.from)}</div>
+   <div class="grow"><b>${esc(n.name||n.from)}${badge(n)}</b><small>${esc(n.from)} · ${esc(n.text||n.type||'atividade no REVO')}</small></div></div>`).join('')
+  :'<p class="mut">Nada por aqui ainda. Quando alguém curtir, comentar ou te seguir, aparece aqui.</p>';
+  api('/api/notifications/read-all',{method:'POST',body:{}}).catch(()=>{});
+ }catch(e){$('#inboxList').textContent=e.message;}};
+ const msgs=async()=>{setTab('tM');try{const j=await api('/api/conversations');
+  $('#inboxList').innerHTML=`<h2>Online agora 🟢</h2><div id="onlineStrip"><p class="mut small">Carregando…</p></div>
+  <div style="height:8px"></div><h2>Conversas</h2>`+((j.conversations||[]).length?j.conversations.map(c=>
+   `<div class="item" data-chat="${esc(clean(c.username))}" style="cursor:pointer"><div class="av">${initial(c.name)}</div>
+   <div class="grow"><b>${esc(c.name)}${badge(c)}</b><small>${esc(c.username)}${c.unread?' · '+c.unread+' não lida(s)':''}</small></div><span>›</span></div>`).join('')
+  :'<p class="mut">Nenhuma conversa ainda. Toca numa pessoa online pra chamar no chat.</p>');
+  $('#inboxList').querySelectorAll('[data-chat]').forEach(d=>d.onclick=()=>openChat(d.dataset.chat));
+  try{const pj=await api('/api/people');const online=(pj.people||[]).filter(p=>p.online&&clean(p.username)!==clean(me&&me.username));
+   $('#onlineStrip').innerHTML=online.length?online.map(personRow).join('')
+    :'<p class="mut small">Ninguém online agora além de você. As pessoas reais aparecem aqui quando abrem o REVO.</p>';
+   bindFollow($('#onlineStrip'));
+   $('#onlineStrip').querySelectorAll('[data-chat]').forEach(d=>d.onclick=()=>openChat(d.dataset.chat));
+  }catch(e){$('#onlineStrip').innerHTML='<p class="mut small">'+esc(e.message)+'</p>';}
+ }catch(e){$('#inboxList').textContent=e.message;}};
+ const people=async()=>{setTab('tP');$('#inboxList').innerHTML='<h2>Pessoas reais 👥</h2><div id="allPeople"></div>';
+  loadPeople($('#allPeople'));};
+ $('#tN').onclick=notif;$('#tM').onclick=msgs;$('#tP').onclick=people;notif();}
+async function openChat(user){if(!user)return toast('Escolhe uma pessoa real');
+ const box=sheet(`<div class="chathead"><div class="av" id="chatAv">${initial(user)}</div>
+ <div class="grow" style="flex:1;min-width:0"><b id="chatName">@${esc(user)}</b>
+ <div class="mut small" id="chatStatus">carregando presença…</div></div>
+ ${followBtn(user,false)}</div>
+ <div id="chatList" class="chatlist mut">Carregando…</div>
+ <div class="composer"><div class="bar"><input id="chatText" enterkeyhint="send" autocomplete="off" placeholder="Enviar mensagem…">
+ <button class="sendbtn" id="chatSend" aria-label="Enviar">➤</button></div></div>
+ <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
+ bindFollow(box);
+ api('/api/people').then(j=>{const p=(j.people||[]).find(x=>clean(x.username)===user);if(!p)return;
+  $('#chatName',box).innerHTML=esc(p.name)+badge(p);
+  $('#chatStatus',box).innerHTML='@'+esc(user)+' · '+(p.online?'<span class="onlinetxt">online agora</span>':esc(ago(p.lastSeen)));
+  const fb=box.querySelector('[data-follow]');if(fb){fb.textContent=p.followingByMe?'Seguindo':'Seguir';fb.classList.toggle('ing',!!p.followingByMe);}
+ }).catch(()=>{});
+ const load=async()=>{try{const j=await api('/api/messages/'+encodeURIComponent(user));
+  $('#chatList',box).innerHTML=(j.messages||[]).length?j.messages.map(m=>
+   `<div class="msg ${clean(m.from)===(me&&clean(me.username))?'me':''}">${esc(m.text)}${m.video?'<br><b>🎬 '+esc(m.video.caption||'vídeo')+'</b>':''}</div>`).join('')
+  :'<p class="mut">Começa a conversa aí 💬</p>';
+  api(`/api/messages/${encodeURIComponent(user)}/read`,{method:'POST',body:{}}).catch(()=>{});
+ }catch(e){$('#chatList',box).textContent=e.message;}};
+ bindEnter($('#chatText',box),()=>$('#chatSend',box).click());setTimeout(()=>$('#chatText',box).focus(),80);
+ $('#chatSend',box).onclick=async()=>{const text=$('#chatText',box).value.trim();if(!text)return;
+  try{await api('/api/messages/'+encodeURIComponent(user),{method:'POST',body:{text}});
+  $('#chatText',box).value='';load();}catch(e){toast(e.message);}};load();}
 async function openLives(){const box=sheet(`<h2>🔴 LIVE no REVO</h2><div id="liveList" class="mut">Carregando…</div>
 <div style="height:12px"></div><button class="btn" id="liveStart">Iniciar minha LIVE</button>
 <div style="height:8px"></div><button class="btn alt" onclick="closeSheet()">Fechar</button>`);
-const load=async()=>{try{const j=await api('/api/live');const lives=j.lives||[];
-$('#liveList',box).innerHTML=lives.length?lives.map(l=>`<div class="item" data-live="${esc(l.id)}" style="cursor:pointer"><div class="av">${esc(clean(l.username)[0].toUpperCase())}</div><div class="grow"><b>${esc(l.username)}${badge(l)}</b><small>${esc(l.title)} · ❤️ ${fmt(l.hearts)}</small></div><span>Entrar ›</span></div>`).join(''):'<p class="mut">Nenhuma LIVE agora. Inicia a tua!</p>';
-box.querySelectorAll('[data-live]').forEach(d=>d.onclick=()=>openLiveRoom(d.dataset.live));
-}catch(e){$('#liveList',box).textContent=e.message;}};
-$('#liveStart',box).onclick=async()=>{if(needLogin())return;try{const j=await api('/api/live/start',{method:'POST',body:{title:'Live de '+(me&&me.name||'REVO')}});openLiveRoom(j.live.id,true);}catch(e){toast(e.message);}};load();}
+ const load=async()=>{try{const j=await api('/api/live');const lives=j.lives||[];
+  $('#liveList',box).innerHTML=lives.length?lives.map(l=>`<div class="item" data-live="${esc(l.id)}" style="cursor:pointer">
+  <div class="av">${initial(l.username)}</div><div class="grow"><b>${esc(l.username)}${badge(l)}</b>
+  <small>${esc(l.title)} · ❤️ ${fmt(l.hearts)}</small></div><span>Entrar ›</span></div>`).join('')
+  :'<p class="mut">Nenhuma LIVE agora. Inicia a tua!</p>';
+  box.querySelectorAll('[data-live]').forEach(d=>d.onclick=()=>openLiveRoom(d.dataset.live));
+ }catch(e){$('#liveList',box).textContent=e.message;}};
+ $('#liveStart',box).onclick=async()=>{if(needLogin())return;
+  try{const j=await api('/api/live/start',{method:'POST',body:{title:'Live de '+(me&&me.name||'REVO')}});
+  openLiveRoom(j.live.id,true);}catch(e){toast(e.message);}};load();}
 async function openLiveRoom(id,mine=false){const box=sheet(`<h2>🔴 LIVE</h2><div id="liveMeta" class="mut">Entrando…</div>
 <div id="liveChat" class="livechat"></div><div class="giftrow">
 <button class="btn alt smallb" data-gift="🌹 Rosa" data-value="1">🌹 1</button><button class="btn alt smallb" data-gift="❤️ Coração" data-value="5">❤️ 5</button>
 <button class="btn alt smallb" data-gift="🎸 Violão" data-value="20">🎸 20</button><button class="btn alt smallb" data-gift="🚀 Foguete" data-value="100">🚀 100</button></div>
-<div class="composer"><div class="row"><input id="liveText" enterkeyhint="send" autocomplete="off" placeholder="Comentar na LIVE…" style="margin:0">
-<button class="btn smallb" id="liveSend" style="flex:0 0 auto">Enviar</button></div></div>
+<div class="composer"><div class="bar"><input id="liveText" enterkeyhint="send" autocomplete="off" placeholder="Comentar na LIVE…">
+<button class="sendbtn" id="liveSend" aria-label="Enviar">➤</button></div></div>
 <div style="height:8px"></div>${mine?'<button class="btn" id="liveEnd">Encerrar minha LIVE</button><div style="height:8px"></div>':''}
 <button class="btn alt" onclick="closeSheet()">Sair</button>`);
-const render=j=>{const l=j.live||j;$('#liveMeta',box).innerHTML=`<b>${esc(l.username)}</b>${badge(l)} · ${esc(l.title||'')} · ❤️ ${fmt(l.hearts)}`;
-const chat=l.chat||[];$('#liveChat',box).innerHTML=chat.length?chat.map(m=>`<div class="msg ${clean(m.username)===(me&&clean(me.username))?'me':''}"><b>${esc(m.username)}</b><br>${esc(m.text)}</div>`).join(''):'<p class="mut">Chat vazio. Manda o primeiro salve!</p>';
-const c=$('#liveChat',box);c.scrollTop=c.scrollHeight;};
-const load=async()=>{try{render(await api('/api/live/'+encodeURIComponent(id)));}catch(e){$('#liveMeta',box).textContent=e.message;}};
-const send=async()=>{if(needLogin())return;const input=$('#liveText',box),text=input.value.trim();if(!text)return;
-try{const j=await api('/api/live/'+encodeURIComponent(id)+'/chat',{method:'POST',body:{text}});input.value='';render({live:{username:'',title:'',hearts:j.hearts,chat:j.chat}});load();input.focus();}catch(e){toast(e.message);}};
-$('#liveSend',box).onclick=send;bindEnter($('#liveText',box),send);setTimeout(()=>$('#liveText',box).focus(),80);
-box.querySelectorAll('[data-gift]').forEach(b=>b.onclick=async()=>{if(needLogin())return;
-try{const j=await api('/api/live/'+encodeURIComponent(id)+'/gift',{method:'POST',body:{value:Number(b.dataset.value),gift:b.dataset.gift}});
-toast('Presente enviado '+b.dataset.gift);load();}catch(e){toast(e.message);}});
-if(mine){const hb=setInterval(()=>{if(!document.body.contains(box)){clearInterval(hb);return;}api('/api/live/'+encodeURIComponent(id)+'/heartbeat',{method:'POST',body:{}}).catch(()=>{});},30000);
-$('#liveEnd',box).onclick=async()=>{try{await api('/api/live/'+encodeURIComponent(id)+'/end',{method:'POST',body:{}});clearInterval(hb);toast('LIVE encerrada');openLives();}catch(e){toast(e.message);}};}
-const poll=setInterval(()=>{if(!document.body.contains(box)){clearInterval(poll);return;}load();},5000);load();}
-function renderMe(){const el=$('#view');
-if(token&&me){el.innerHTML=`<div class="card" style="text-align:center"><div class="av" style="width:84px;height:84px;font-size:36px;margin:6px auto">${esc((me.name||'?')[0].toUpperCase())}</div>
-<h1>${esc(me.name)}${badge(me)}</h1><p class="mut">@${esc(clean(me.username))}<br>${fmt(me.followers)} seguidores · ${fmt(me.following)} seguindo</p>
-<p>${esc(me.bio||'')}</p><button class="btn alt" id="logout">Sair da conta</button></div>
-<div class="card"><h2>Baixar também</h2><p class="mut">Android: APK oficial. iPhone: instala esta página pela Tela de Início.</p>
-<a class="btn" href="../Revo.apk" download>⬇ Android APK grátis</a></div>`;
-$('#logout').onclick=()=>{token='';me=null;localStorage.removeItem('revo_token');localStorage.removeItem('revo_me');toast('Saiu da conta');renderMe();};return;}
-el.innerHTML=`<div class="card"><h1>Cria tua conta pra entrar</h1>
-<p class="mut">O <b>@kaua_022_ 👑</b> já te espera lá dentro. Toda conta nova já segue o fundador.</p>
-<div class="tabs"><button class="act" id="tReg">Criar conta</button><button id="tLog">Já tenho conta</button></div>
-<div id="regBox"><label>Nome</label><input id="rName" autocomplete="name" placeholder="Teu nome">
-<label>@usuário</label><input id="rUser" autocomplete="username" placeholder="teu.usuario">
-<label>E-mail</label><input id="rEmail" type="email" autocomplete="email" placeholder="voce@email.com">
-<label>Senha</label><input id="rPass" type="password" autocomplete="new-password" placeholder="6+ caracteres">
-<button class="btn" id="regBtn">Criar minha conta</button></div>
-<div id="logBox" class="hidden"><label>E-mail ou @usuário</label><input id="lIdent" autocomplete="username">
-<label>Senha</label><input id="lPass" type="password" autocomplete="current-password">
-<button class="btn" id="logBtn">Entrar</button></div>
-<p class="mut small">Google/Facebook entram quando as chaves forem cadastradas no servidor. E-mail já funciona.</p></div>`;
-$('#tReg').onclick=()=>{$('#tReg').classList.add('act');$('#tLog').classList.remove('act');$('#regBox').classList.remove('hidden');$('#logBox').classList.add('hidden');};
-$('#tLog').onclick=()=>{$('#tLog').classList.add('act');$('#tReg').classList.remove('act');$('#logBox').classList.remove('hidden');$('#regBox').classList.add('hidden');};
-$('#regBtn').onclick=async()=>{try{saveAuth(await api('/api/auth/register',{method:'POST',body:{name:$('#rName').value,username:clean($('#rUser').value),email:$('#rEmail').value,password:$('#rPass').value}}));
-toast('Conta criada 👑 bem-vindo ao REVO');go('feed');}catch(e){toast(e.message);}};
-$('#logBtn').onclick=async()=>{try{saveAuth(await api('/api/auth/login',{method:'POST',body:{username:$('#lIdent').value,password:$('#lPass').value}}));
-toast('Entrou 👑');go('feed');}catch(e){toast(e.message);}};}
+ const render=j=>{const l=j.live||j;$('#liveMeta',box).innerHTML=`<b>${esc(l.username)}</b>${badge(l)} · ${esc(l.title||'')} · ❤️ ${fmt(l.hearts)}`;
+  const chat=l.chat||[];$('#liveChat',box).innerHTML=chat.length?chat.map(m=>
+   `<div class="msg ${clean(m.username)===(me&&clean(me.username))?'me':''}"><b>${esc(m.username)}</b><br>${esc(m.text)}</div>`).join('')
+  :'<p class="mut">Chat vazio. Manda o primeiro salve!</p>';
+  const c=$('#liveChat',box);c.scrollTop=c.scrollHeight;};
+ const load=async()=>{try{render(await api('/api/live/'+encodeURIComponent(id)));}catch(e){$('#liveMeta',box).textContent=e.message;}};
+ const send=async()=>{if(needLogin())return;const input=$('#liveText',box),text=input.value.trim();if(!text)return;
+  try{await api('/api/live/'+encodeURIComponent(id)+'/chat',{method:'POST',body:{text}});input.value='';load();input.focus();}
+  catch(e){toast(e.message);}};
+ $('#liveSend',box).onclick=send;bindEnter($('#liveText',box),send);setTimeout(()=>$('#liveText',box).focus(),80);
+ box.querySelectorAll('[data-gift]').forEach(b=>b.onclick=async()=>{if(needLogin())return;
+  try{await api('/api/live/'+encodeURIComponent(id)+'/gift',{method:'POST',body:{value:Number(b.dataset.value),gift:b.dataset.gift}});
+  toast('Presente enviado '+b.dataset.gift);load();}catch(e){toast(e.message);}});
+ if(mine){const hb=setInterval(()=>{if(!document.body.contains(box)){clearInterval(hb);return;}
+   api('/api/live/'+encodeURIComponent(id)+'/heartbeat',{method:'POST',body:{}}).catch(()=>{});},30000);
+  $('#liveEnd',box).onclick=async()=>{try{await api('/api/live/'+encodeURIComponent(id)+'/end',{method:'POST',body:{}});
+   clearInterval(hb);toast('LIVE encerrada');openLives();}catch(e){toast(e.message);}};}
+ const poll=setInterval(()=>{if(!document.body.contains(box)){clearInterval(poll);return;}load();},5000);load();}
+async function renderMe(){const el=$('#view');watchVideos();
+ if(token&&me){el.innerHTML=`<div class="card" style="text-align:center">
+  <div class="av" style="width:84px;height:84px;font-size:36px;margin:6px auto">${initial(me.name)}</div>
+  <h1>${esc(me.name)}${badge(me)}</h1><p class="mut">@${esc(clean(me.username))}<br>
+  ${fmt(me.followers)} seguidores · ${fmt(me.following)} seguindo</p><p>${esc(me.bio||'')}</p>
+  <p class="mut small">REVO versão 16.0 · vídeos e pessoas 100% reais</p>
+  <button class="btn alt" id="logout">Sair da conta</button></div>
+  <div class="card"><h2>Meus vídeos 🎬</h2><div id="myVideos"><p class="mut">Carregando…</p></div></div>
+  <div class="card"><h2>Baixar também</h2><p class="mut">Android: APK oficial. iPhone: instala esta página pela Tela de Início.</p>
+  <a class="btn" href="../Revo.apk" download>⬇ Android APK grátis</a></div>`;
+  $('#logout').onclick=()=>{token='';me=null;localStorage.removeItem('revo_token');localStorage.removeItem('revo_me');
+   toast('Saiu da conta');renderMe();};
+  try{const j=await api('/api/users/'+encodeURIComponent(clean(me.username)));
+   if(j.user){me={...me,...j.user};localStorage.setItem('revo_me',JSON.stringify(me));}
+   videos=(j.videos||[]).filter(v=>v.mediaUrl);
+   $('#myVideos').innerHTML=videos.length?videos.map(videoCard).join('')
+    :'<p class="mut">Tu ainda não postou nenhum vídeo real. Bora estrear?</p><button class="btn" onclick="go(\'create\')">＋ Postar meu primeiro vídeo</button>';
+   bindVideos($('#myVideos'));
+  }catch(e){const mv=$('#myVideos');if(mv)mv.innerHTML='<p class="mut">'+esc(e.message)+'</p>';}
+  return;}
+ el.innerHTML=`<div class="card"><h1>Cria tua conta pra entrar</h1>
+ <p class="mut">Conta de verdade, vídeo de verdade, gente de verdade online. Toda conta nova já segue o fundador <b>@kaua_022_ 👑</b>.</p>
+ <div class="tabs"><button class="act" id="tReg">Criar conta</button><button id="tLog">Já tenho conta</button></div>
+ <div id="regBox"><label>Nome</label><input id="rName" autocomplete="name" placeholder="Teu nome">
+ <label>@usuário</label><input id="rUser" autocomplete="username" placeholder="teu.usuario">
+ <label>E-mail</label><input id="rEmail" type="email" autocomplete="email" placeholder="voce@email.com">
+ <label>Senha</label><input id="rPass" type="password" autocomplete="new-password" placeholder="6+ caracteres">
+ <button class="btn" id="regBtn">Criar minha conta</button></div>
+ <div id="logBox" class="hidden"><label>E-mail ou @usuário</label><input id="lIdent" autocomplete="username">
+ <label>Senha</label><input id="lPass" type="password" autocomplete="current-password">
+ <button class="btn" id="logBtn">Entrar</button>
+ <div style="height:10px"></div><button class="btn alt" id="claimToggle">👑 Sou o Kaua (fundador)</button>
+ <div id="claimBox" class="hidden"><div style="height:12px"></div>
+ <label>Código secreto do fundador</label><input id="cCode" type="password" autocomplete="off" placeholder="código do servidor">
+ <label>E-mail</label><input id="cEmail" type="email" autocomplete="email" placeholder="teu@email.com">
+ <label>Cria tua senha</label><input id="cPass" type="password" autocomplete="new-password" placeholder="6+ caracteres">
+ <button class="btn" id="claimBtn">Reivindicar @kaua_022_ 👑</button></div></div>
+ <p class="mut small">Google/Facebook entram quando as chaves forem cadastradas no servidor. E-mail já funciona.</p></div>`;
+ $('#tReg').onclick=()=>{$('#tReg').classList.add('act');$('#tLog').classList.remove('act');$('#regBox').classList.remove('hidden');$('#logBox').classList.add('hidden');};
+ $('#tLog').onclick=()=>{$('#tLog').classList.add('act');$('#tReg').classList.remove('act');$('#logBox').classList.remove('hidden');$('#regBox').classList.add('hidden');};
+ $('#claimToggle').onclick=()=>$('#claimBox').classList.toggle('hidden');
+ $('#regBtn').onclick=async()=>{try{saveAuth(await api('/api/auth/register',{method:'POST',body:{name:$('#rName').value,username:clean($('#rUser').value),email:$('#rEmail').value,password:$('#rPass').value}}));
+  toast('Conta criada 👑 bem-vindo ao REVO');go('feed');}catch(e){toast(e.message);}};
+ $('#logBtn').onclick=async()=>{try{saveAuth(await api('/api/auth/login',{method:'POST',body:{username:$('#lIdent').value,password:$('#lPass').value}}));
+  toast('Entrou 👑');go('feed');}catch(e){toast(e.message);}};
+ $('#claimBtn').onclick=async()=>{try{saveAuth(await api('/api/auth/claim-founder',{method:'POST',body:{claimCode:$('#cCode').value,email:$('#cEmail').value,password:$('#cPass').value,name:'Kaua'}}));
+  toast('Conta fundadora reivindicada 👑');go('feed');}catch(e){toast(e.message);}};}
 function go(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===v));
-({feed:renderFeed,explore:renderExplore,create:renderCreate,inbox:renderInbox,me:renderMe}[v]||renderFeed)();window.scrollTo({top:0});}
+ ({feed:renderFeed,explore:renderExplore,create:renderCreate,inbox:renderInbox,me:renderMe}[v]||renderFeed)();window.scrollTo({top:0});}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 window.go=go;window.closeSheet=closeSheet;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!standalone){$('#installCard').classList.remove('hidden');
-if(isIOS){$('#iosSteps').classList.remove('hidden');$('#installText').textContent='No iPhone é pelo Safari, grátis, sem App Store.';
-$('#installBtn').textContent='🍎 Como instalar no iPhone';}}
+ if(isIOS){$('#iosSteps').classList.remove('hidden');$('#installText').textContent='No iPhone é pelo Safari, grátis, sem App Store.';
+  $('#installBtn').textContent='🍎 Como instalar no iPhone';}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installCard').classList.remove('hidden');});
 $('#installBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();const c=await deferredInstall.userChoice;
-if(c.outcome==='accepted')$('#installCard').classList.add('hidden');}
-else if(isIOS)$('#iosSteps').scrollIntoView({behavior:'smooth'});
-else toast('Menu do navegador ⋮ → Instalar app / Adicionar à tela inicial');};
+ if(c.outcome==='accepted')$('#installCard').classList.add('hidden');}
+ else if(isIOS)$('#iosSteps').scrollIntoView({behavior:'smooth'});
+ else toast('Menu do navegador ⋮ → Instalar app / Adicionar à tela inicial');};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('online',()=>setNet('online 🌐','on'));addEventListener('offline',()=>setNet('offline — shell salvo','off'));
+presence();
 go(location.hash==='#inbox'?'inbox':'feed');
 </script>
 </body>
