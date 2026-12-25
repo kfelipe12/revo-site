@@ -1,0 +1,30 @@
+name: extract-v19
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site zip
+        run: |
+          if [ ! -f revo-site.zip ]; then echo "zip ausente"; exit 0; fi
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          unzip -o revo-site.zip -d /tmp/x
+          find /tmp/x -type f | sort
+          idx=$(find /tmp/x -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+          if [ -z "$idx" ]; then echo "index.html nao encontrado"; exit 1; fi
+          src=$(dirname "$idx")
+          echo "src=$src"
+          cp -a "$src"/. ./
+          rm -f revo-site.zip .github/workflows/extract-v19.yml
+          test -f index.html && test -f Revo.apk && test -d app && test -d assets
+          ls -la; ls -la app assets; du -h Revo.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "REVO v19 site/PWA/APK"
+          git push
