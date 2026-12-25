@@ -1,8 +1,8 @@
-REVO 18.0 — instalação segura
+REVO 19.0 — instalação segura
 
-1. Baixe Revo.apk somente de uma fonte em que você confia.
+1. Baixe Revo.apk somente de uma fonte em que você confia (página oficial).
 2. Confira o nome do aplicativo: REVO.
-3. A 18.0 usa a mesma assinatura oficial das versões 14.0–17.0 e instala
+3. A 19.0 usa a mesma assinatura oficial das versões 14.0–18.0 e instala
    por cima, mantendo tua conta. Só versões antigas de teste (antes da
    14.0) precisam ser desinstaladas primeiro.
 4. Se o Play Protect avisar que o APK veio de fora da Play Store, toque em
@@ -11,11 +11,11 @@ REVO 18.0 — instalação segura
 5. Permissões do REVO: Internet, estado da rede e microfone (só quando tu
    grava áudio no chat). Câmera/galeria são abertas pelos aplicativos do
    próprio Android quando você escolhe.
-6. Novidade 18.0: vídeo real mais confiável — envio com nova tentativa
-   automática, capa real do vídeo na grade/perfil e confirmação no
-   servidor depois de publicar.
+6. Novidade 19.0: design profissional e logo nova (Aurora R), telas mais
+   limpas e site de download renovado — mantendo vídeo real com retry,
+   capa real, confirmação no servidor, chat premium e LIVE.
 
 Servidor oficial: https://revo-serverr.onrender.com
 Pacote Android: com.kaua.kauatok
-Versão: 18.0 (versionCode 18) · 147966 bytes (~144 KB)
-SHA-256 do APK: 48b1440396b7ef4ec306331cb3b9c30fb767e01f76517b46a345bcd9dd72b9a9
+Versão: 19.0 (versionCode 19) · 152062 bytes (~149 KB)
+SHA-256 do APK: 847239c29d3674cef9ef82ce87de7f52b56e7d7f282136aee1dc3b61668334c5
