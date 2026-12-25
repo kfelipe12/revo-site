@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0d0a1c">
-<meta name="description" content="REVO 17.0 no iPhone e no Android: vídeos reais, pessoas reais online, comentários, republicações, chat e LIVE. Grátis.">
+<meta name="description" content="REVO 18.0 no iPhone e no Android: vídeos reais, pessoas reais online, comentários, republicações, chat e LIVE. Grátis.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>REVO 17.0 — sua rede, seu ritmo</title>
+<title>REVO 18.0 — sua rede, seu ritmo</title>
 <style>
 :root{--bg:#0d0a1c;--card:#1a1433;--card2:#241b47;--txt:#fff;--mut:#b9b0d9;--vio:#7c5cff;--pink:#ff4d6d;--coral:#ff7a59;--green:#2ee6a8;--line:#ffffff22;--grad:linear-gradient(92deg,var(--vio),#b04dff 48%,var(--pink) 82%,var(--coral))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -139,6 +139,12 @@ progress{width:100%;height:10px;accent-color:var(--pink);margin:0 0 12px}
 .giftboard h3{margin:0 0 8px;font-size:15px}
 .giftboard .grow2{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff12}
 .giftboard .grow2:last-child{border-bottom:0}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.vgrid button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:#241b47;aspect-ratio:3/4;cursor:pointer;color:#fff}
+.vgrid img,.vgrid video{width:100%;height:100%;object-fit:cover;display:block}
+.vgrid .gl{position:absolute;left:6px;bottom:6px;background:#000a;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}
+.vgrid .warn{position:absolute;inset:auto 4px 28px 4px;background:#7a1020cc;border-radius:8px;padding:3px 6px;font-size:10px;font-weight:800}
+.missing{position:absolute;inset:38% 16px auto;background:#7a1020d9;border-radius:14px;padding:12px;text-align:center;font-weight:800;z-index:3}
 .heartbtn{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--pink),var(--coral));color:#fff;font-size:27px;box-shadow:0 10px 26px #ff4d6d66;transition:transform .12s}
 .heartbtn:active{transform:scale(1.18)}
 .liverow{display:flex;align-items:center;gap:13px;margin:4px 0 2px}
@@ -154,7 +160,7 @@ progress{width:100%;height:10px;accent-color:var(--pink);margin:0 0 12px}
 </head>
 <body>
 <div class="wrap">
-  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>versão 17.0 · sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
+  <header><img src="icons/icon-192.png" alt="REVO"><div><b>REVO</b><small>versão 18.0 · sua rede, seu ritmo</small></div><span id="net" class="pill">conectando…</span></header>
   <section id="installCard" class="card hidden">
     <div class="install"><img src="icons/icon-192.png" alt=""><div><h2 style="margin:0">Instala o REVO grátis</h2><div class="mut small" id="installText">Na tela inicial, igual app de loja.</div></div></div>
     <div style="height:12px"></div><button class="btn" id="installBtn">📲 Instalar no celular</button>
@@ -203,7 +209,8 @@ function bindFollow(root){root.querySelectorAll('[data-follow]').forEach(b=>b.on
 
 function videoCard(v){const mine=me&&clean(v.username)===clean(me.username);
 return `<article class="video" data-id="${esc(v.id)}">
-<video src="${esc(mediaSrc(v.mediaUrl))}" autoplay muted loop playsinline controls preload="metadata"></video>
+<video src="${esc(mediaSrc(v.mediaUrl))}" ${v.thumbUrl?`poster="${esc(mediaSrc(v.thumbUrl))}"`:''} autoplay muted loop playsinline controls preload="metadata"></video>
+${v.mediaExists===false?'<div class="missing">⚠️ Esse arquivo sumiu do servidor (o servidor grátis pode ter reiniciado). Quem postou precisa enviar de novo.</div>':''}
 <div class="rail"><div class="av">${initial(v.name||v.username)}</div>
 <button data-act="like" class="${v.likedByMe?'act':''}" aria-label="Curtir">♥</button><span data-count="likes">${fmt(v.likes)}</span>
 <button data-act="comments" aria-label="Comentários">💬</button><span data-count="comments">${fmt(v.comments)}</span>
@@ -235,7 +242,7 @@ function watchVideos(){if(observer)observer.disconnect();
   if(e.intersectionRatio>=0.55)vid.play().catch(()=>{});else vid.pause();}),{threshold:[0,0.55,1]});}
 function emptyFeed(following){return `<div class="card empty"><div class="big">🎬</div>
 <h2>${following?'Nada de quem tu segue ainda':'Nenhum vídeo real ainda'}</h2>
-<p class="mut">${following?'Segue mais gente real na aba Pessoas ou posta o teu.':'O REVO 17.0 não tem vídeo de mentira: o feed enche com vídeo de verdade, enviado por gente de verdade. Seja o primeiro!'}</p>
+<p class="mut">${following?'Segue mais gente real na aba Pessoas ou posta o teu.':'O REVO 18.0 não tem vídeo de mentira: o feed enche com vídeo de verdade, enviado por gente de verdade. Seja o primeiro!'}</p>
 <button class="btn" onclick="go('create')">＋ Postar meu vídeo</button></div>`;}
 async function loadFeed(el,following=false){watchVideos();
  el.innerHTML='<div class="card"><h2>Carregando vídeos reais…</h2><p class="mut">Servidor grátis pode demorar pra acordar.</p></div>';
@@ -319,28 +326,83 @@ function renderCreate(){let file=null,previewUrl='';
  <label>Legenda</label><textarea id="cap" rows="3" placeholder="Meu vídeo novo 🔥"></textarea>
  <label>Hashtags</label><input id="tags" value="#revo">
  <progress id="upbar" class="hidden" max="100" value="0"></progress>
+ <p class="mut small" id="upStatus"></p>
  <button class="btn" id="pub">Publicar vídeo</button></div>`;
  $('#vfile').onchange=e=>{file=e.target.files[0]||null;if(!file)return;
   if(file.size>50*1024*1024){toast('Vídeo maior que 50 MB 😬');file=null;return;}
   $('#fileLabel').textContent=file.name+' · '+(file.size/1048576).toFixed(1).replace('.',',')+' MB';
   if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);
   const pv=$('#preview');pv.src=previewUrl;pv.classList.remove('hidden');pv.play().catch(()=>{});};
+ let lastUp=null,lastThumb='',clientUploadId='';
+ const xhrUpload=(path,blob,type,onPct)=>new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();xhr.open('POST',API+path);
+  xhr.setRequestHeader('Authorization','Bearer '+token);
+  xhr.setRequestHeader('Content-Type',type||'application/octet-stream');
+  xhr.upload.onprogress=e=>{if(e.lengthComputable&&onPct)onPct(Math.round(e.loaded/e.total*100));};
+  xhr.onload=()=>{let j={};try{j=JSON.parse(xhr.responseText);}catch(_){}
+   xhr.status>=200&&xhr.status<300?resolve(j):reject(new Error(j.error||('erro '+xhr.status)));};
+  xhr.onerror=()=>reject(new Error('falha de rede no upload'));xhr.send(blob);});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ async function captureThumb(){
+  try{const pv=$('#preview');if(!pv||!pv.videoWidth)return null;
+   if(pv.readyState<2)await new Promise(r=>{pv.onloadeddata=r;setTimeout(r,2500);});
+   try{pv.currentTime=Math.min(0.5,(pv.duration||1)/2);}catch(e){}
+   await new Promise(r=>{pv.onseeked=r;setTimeout(r,1200);});
+   const w=Math.min(540,pv.videoWidth),h=Math.round(pv.videoHeight*w/pv.videoWidth);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   cv.getContext('2d').drawImage(pv,0,0,w,h);
+   return await new Promise(r=>cv.toBlob(r,'image/jpeg',0.8));
+  }catch(e){return null;}}
  $('#pub').onclick=async()=>{if(needLogin())return;
   if(!file)return toast('Escolhe o arquivo do vídeo primeiro 📹');
   const caption=$('#cap').value.trim();if(!caption)return toast('Escreve uma legenda ✍️');
-  const btn=$('#pub'),bar=$('#upbar');btn.disabled=true;btn.textContent='Enviando vídeo…';bar.classList.remove('hidden');
-  try{const up=await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();
-    xhr.open('POST',API+'/api/uploads/video');
-    xhr.setRequestHeader('Authorization','Bearer '+token);
-    xhr.setRequestHeader('Content-Type',file.type||'video/mp4');
-    xhr.upload.onprogress=e=>{if(e.lengthComputable)bar.value=Math.round(e.loaded/e.total*100);};
-    xhr.onload=()=>{let j={};try{j=JSON.parse(xhr.responseText);}catch(_){}
-     xhr.status>=200&&xhr.status<300?resolve(j):reject(new Error(j.error||('erro '+xhr.status)));};
-    xhr.onerror=()=>reject(new Error('falha de rede no upload'));xhr.send(file);});
-   btn.textContent='Publicando…';
-   await api('/api/videos',{method:'POST',body:{caption,tags:$('#tags').value,mediaUrl:up.mediaUrl,emoji:'🎬'}});
-   toast('Vídeo publicado 🎬');go('feed');
-  }catch(e){toast(e.message);btn.disabled=false;btn.textContent='Publicar vídeo';bar.classList.add('hidden');}};}
+  const btn=$('#pub'),bar=$('#upbar'),st=$('#upStatus');
+  btn.disabled=true;bar.classList.remove('hidden');
+  const setSt=(t,pct)=>{st.textContent=t;if(pct!==undefined)bar.value=pct;btn.textContent=t;};
+  try{
+   if(!lastUp){
+    clientUploadId='up-'+Date.now()+'-'+Math.random().toString(16).slice(2,8);
+    let lastErr=null;
+    for(let a=1;a<=3&&!lastUp;a++){
+     try{setSt(a>1?`Tentando de novo (${a}/3)…`:'Enviando vídeo… 0%',0);
+      lastUp=await xhrUpload('/api/uploads/video',file,file.type||'video/mp4',
+       pct=>setSt('Enviando vídeo… '+pct+'%',pct));
+      if(!lastUp.mediaUrl)throw new Error('Servidor não devolveu o vídeo 😕');
+      if(lastUp.verified===false)throw new Error('Servidor não confirmou o arquivo 😕');
+     }catch(e){lastErr=e;lastUp=null;
+      if(/50 MB|não aceito|precisa entrar/.test(e.message))throw e;
+      if(a<3){setSt('Falhou, tentando de novo…');await sleep(1500*a);}}}
+    if(!lastUp)throw lastErr||new Error('Não consegui enviar o vídeo 😕');
+    // capa real do vídeo (falha aqui não bloqueia a publicação)
+    setSt('Enviando capa do vídeo…',100);
+    const thumbBlob=await captureThumb();
+    if(thumbBlob)for(let a=1;a<=2&&!lastThumb;a++){
+     try{const tj=await xhrUpload('/api/uploads/thumbnail',thumbBlob,'image/jpeg');
+      lastThumb=tj.mediaUrl||'';}catch(e){if(a<2)await sleep(1000);}}
+   }
+   let pub=null,lastErr=null;
+   for(let a=1;a<=3&&!pub;a++){
+    try{setSt(a>1?`Publicando de novo (${a}/3)…`:'Publicando e confirmando no servidor…',100);
+     pub=await api('/api/videos',{method:'POST',body:{caption,tags:$('#tags').value,
+      mediaUrl:lastUp.mediaUrl,thumbUrl:lastThumb,clientUploadId,
+      sha256:lastUp.sha256||'',emoji:'🎬'}});
+    }catch(e){lastErr=e;
+     if(/não está mais no servidor/.test(e.message)){lastUp=null;lastThumb='';
+      throw new Error('O servidor reiniciou e apagou o arquivo ⚠️ toca em Publicar pra enviar de novo');}
+     if(a<3)await sleep(1500*a);}}
+   if(!pub)throw new Error('Upload foi, mas publicar falhou: '+(lastErr?lastErr.message:'')+
+    ' — toca em Publicar de novo (não sobe o arquivo outra vez)');
+   // verificação pós-publicação
+   let mediaOk=true;
+   try{const vj=await api('/api/videos/'+encodeURIComponent(pub.video.id));
+    mediaOk=!vj.verification||vj.verification.mediaExists!==false;}catch(e){mediaOk=null;}
+   lastUp=null;lastThumb='';
+   toast(mediaOk===true?'Vídeo publicado e confirmado no servidor ✅🎉'
+    :mediaOk===false?'Publicou, mas o arquivo sumiu do servidor ⚠️ envia de novo'
+    :'Publicou, mas não consegui confirmar ⚠️ atualiza o feed');
+   go('feed');
+  }catch(e){toast(e.message);btn.disabled=false;btn.textContent='Publicar vídeo';
+   st.textContent=e.message;bar.classList.add('hidden');}};}
 async function renderInbox(){const el=$('#view');
  if(!token){el.innerHTML=`<div class="card empty"><div class="big">✉️</div><h1>Caixa</h1>
  <p class="mut">Entra na conta pra ver notificações, mensagens e quem tá online de verdade.</p>
@@ -654,7 +716,7 @@ async function renderMe(){const el=$('#view');watchVideos();
   <div class="av" style="width:84px;height:84px;font-size:36px;margin:6px auto">${initial(me.name)}</div>
   <h1>${esc(me.name)}${badge(me)}</h1><p class="mut">@${esc(clean(me.username))}<br>
   ${fmt(me.followers)} seguidores · ${fmt(me.following)} seguindo</p><p>${esc(me.bio||'')}</p>
-  <p class="mut small">REVO versão 17.0 · vídeos e pessoas 100% reais</p>
+  <p class="mut small">REVO versão 18.0 · vídeos e pessoas 100% reais</p>
   <button class="btn alt" id="logout">Sair da conta</button></div>
   <div class="card"><h2>Meus vídeos 🎬</h2><div id="myVideos"><p class="mut">Carregando…</p></div></div>
   <div class="card"><h2>Baixar também</h2><p class="mut">Android: APK oficial. iPhone: instala esta página pela Tela de Início.</p>
@@ -664,9 +726,13 @@ async function renderMe(){const el=$('#view');watchVideos();
   try{const j=await api('/api/users/'+encodeURIComponent(clean(me.username)));
    if(j.user){me={...me,...j.user};localStorage.setItem('revo_me',JSON.stringify(me));}
    videos=(j.videos||[]).filter(v=>v.mediaUrl);
-   $('#myVideos').innerHTML=videos.length?videos.map(videoCard).join('')
+   $('#myVideos').innerHTML=videos.length?'<div class="vgrid">'+videos.map(v=>
+     `<button data-open="${esc(v.id)}" aria-label="Abrir vídeo">${v.thumbUrl?`<img src="${esc(mediaSrc(v.thumbUrl))}" alt="">`:`<video src="${esc(mediaSrc(v.mediaUrl))}" muted playsinline preload="metadata"></video>`}${v.mediaExists===false?'<span class="warn">⚠️ sumiu do servidor</span>':''}<span class="gl">▶ ♥ ${fmt(v.likes)}</span></button>`).join('')+'</div>'
     :'<p class="mut">Tu ainda não postou nenhum vídeo real. Bora estrear?</p><button class="btn" onclick="go(\'create\')">＋ Postar meu primeiro vídeo</button>';
-   bindVideos($('#myVideos'));
+   $('#myVideos').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    const v=videos.find(x=>String(x.id)===b.dataset.open);if(!v)return;
+    const box=sheet(videoCard(v)+'<button class="btn alt" onclick="closeSheet()">Fechar</button>');
+    bindVideos(box);});
   }catch(e){const mv=$('#myVideos');if(mv)mv.innerHTML='<p class="mut">'+esc(e.message)+'</p>';}
   return;}
  el.innerHTML=`<div class="card"><h1>Cria tua conta pra entrar</h1>
