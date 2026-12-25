@@ -1,0 +1,32 @@
+name: Extract REVO site v20
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-v20.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e publicar site v20 preservando app e assets
+        run: |
+          set -e
+          rm -rf /tmp/revo && mkdir -p /tmp/revo
+          unzip -o revo-site.zip -d /tmp/revo
+          find /tmp/revo -type f | sort
+          idx=$(find /tmp/revo -type f -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+          test -n "$idx"
+          root=$(dirname "$idx")
+          echo "Raiz do zip: $root"
+          rm -rf "$root/.git"
+          cp -a "$root"/. ./
+          test -d app
+          test -d assets
+          rm -f revo-site.zip .github/workflows/extract-v20.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "REVO site v20.0"
+          git push
